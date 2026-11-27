@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Dev_Portfolio/dev_portfolio.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>

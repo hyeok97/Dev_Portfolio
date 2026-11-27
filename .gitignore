@@ -1,0 +1,25 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+dist-ssr/
+bin/
+obj/
+
+# Visual Studio and editor state
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Logs, local configuration, and OS files
+*.log
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
