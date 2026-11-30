@@ -1,3 +1,4 @@
+import mailAuthConsole from '../assets/mail-auth-console-redacted.png'
 import shopmineHomeUi from '../assets/shopmine-home-ui.jpg'
 import shopmineSettlementUi from '../assets/shopmine-settlement-ui.png'
 import shopminePrintUi from '../assets/shopmine-print-ui.png'
@@ -173,7 +174,7 @@ export const homeContent = {
           category: '백엔드',
           tech: 'ASP.NET Web API',
           description:
-            'REST API 기반 CRUD와 Swagger 테스트를 구성하고, JWT 인증 및 이메일 인증번호 발송·검증을 구현했습니다.',
+            'REST API 기반 CRUD와 Swagger 테스트를 구성하고, JWT 검증 미들웨어와 이메일 인증번호 발송·검증을 구현했습니다.',
         },
         {
           category: '데이터베이스',
@@ -218,7 +219,19 @@ export const homeContent = {
             '회원가입, 로그인(JWT), 계정 찾기, 이메일 인증번호 발송·검증 API와 MySQL 저장·조회 기능을 구현했습니다.',
           details: [
             '아이디 중복 확인, 비밀번호·연락처 입력 및 이메일 인증번호 검증 흐름 구현',
+            'ASP.NET 미들웨어에서 요청의 JWT를 검증해 인증된 요청을 처리하도록 구성했습니다.',
             'Swagger를 통한 REST API 요청·응답 검증 및 IIS · 가비아 도메인 연결 배포 (개인 PC 서버 특성상 상시 열리지 않을 수 있음)',
+          ],
+        },
+        {
+          status: '실제 구현',
+          title: 'TCP 기반 메일 인증 보조 시스템',
+          summary:
+            '메일 처리 중 인증 또는 쿠키 문제가 발생하면 ASP.NET 서버가 WinForms 보조 프로그램에 재인증을 요청하고, 전달받은 인증 정보로 처리를 이어가는 구조를 구성했습니다.',
+          details: [
+            'WinForms 프로그램에 TCP 리스너를 구현해 ASP.NET 서버의 요청을 수신하고, 등록된 처리기로 인증 작업을 수행한 뒤 결과를 반환합니다.',
+            'TCP 연결에서 UTF-8 줄바꿈 기준으로 요청과 응답을 주고받으며, 처리 중 발생한 오류는 JSON 응답으로 전달합니다.',
+            '리스너 시작·중지와 연결·요청 처리 상태를 관리 콘솔과 로그에서 확인할 수 있도록 구성했습니다.',
           ],
         },
         {
@@ -241,8 +254,13 @@ export const homeContent = {
         },
       ],
       screenshotsNote:
-        '실제 구현된 데이터랩 수집·이메일 인증 화면과, 확장용으로 구성한 상품 소싱·등록 UI 프로토타입 화면입니다.',
+        '실제 구현된 인증 보조 시스템·데이터랩 수집·이메일 인증 화면과 상품 소싱·등록 UI 프로토타입 화면입니다. 인증 보조 화면은 인증 정보를 가리기 위해 편집했습니다.',
       screenshots: [
+        {
+          src: mailAuthConsole,
+          alt: 'TCP 인증 보조 시스템 관리 콘솔 화면',
+          caption: 'TCP 인증 보조 시스템 — 리스너 상태와 요청 처리 기록 (인증 정보 가림)',
+        },
         {
           src: mauiDatalabUi,
           alt: '네이버 데이터랩 인기 검색어 수집 화면',
@@ -540,3 +558,4 @@ export const homeContent = {
     },
   ],
 }
+
