@@ -12,6 +12,7 @@ export default function Sidebar() {
         />
         <div className="profile-details">
           <h1>{portfolio.name || '이름'}</h1>
+          <p className="profile-role">C# · .NET 개발자 · 3년 10개월</p>
           <div className="profile-contact">
             {portfolio.email && (
               <a href={`mailto:${portfolio.email}`}>{portfolio.email}</a>

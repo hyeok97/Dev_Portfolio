@@ -54,7 +54,6 @@ export type SkillBadge = {
 
 export type SkillGroup = {
   label: string
-  description: string
   items: SkillBadge[]
 }
 
@@ -469,32 +468,29 @@ export const homeContent = {
   skills: [
     {
       label: '언어 · 플랫폼',
-      description: '실무 데스크탑 솔루션 및 크로스 플랫폼·3D 클라이언트 개발',
       items: [
-        { name: 'C#' },
-        { name: '.NET Framework' },
-        { name: 'WinForms' },
+        { name: 'C#', primary: true },
+        { name: '.NET Framework', primary: true },
+        { name: 'WinForms', primary: true },
         { name: '.NET MAUI Blazor' },
         { name: 'Unity' },
       ],
     },
     {
       label: '백엔드 · 데이터',
-      description: 'REST API(CRUD·인증) 설계 및 RDBMS 데이터 처리',
       items: [
-        { name: 'ASP.NET Web API' },
+        { name: 'ASP.NET Web API', primary: true },
         { name: 'REST API' },
         { name: 'JWT' },
-        { name: 'MySQL' },
+        { name: 'MySQL', primary: true },
         { name: 'Dapper' },
         { name: 'SQLite' },
       ],
     },
     {
-      label: '웹 UI · 자동화',
-      description: '내장 웹 UI 전환 및 HTTP 패킷 분석·웹 자동화 구현',
+      label: '웹 · 자동화',
       items: [
-        { name: 'WebView2' },
+        { name: 'WebView2', primary: true },
         { name: 'JavaScript' },
         { name: 'HTML · CSS' },
         { name: 'Bootstrap' },
@@ -502,24 +498,20 @@ export const homeContent = {
       ],
     },
     {
-      label: '인프라 · 클라우드',
-      description: 'Windows Server/IIS API 배포 및 클라우드 서비스 연동',
+      label: '인프라 · 협업',
       items: [
         { name: 'Windows Server' },
         { name: 'IIS' },
         { name: 'Hyper-V' },
         { name: '가비아 도메인' },
         { name: 'AWS (Lambda · DynamoDB)' },
+        { name: 'GitHub' },
+        { name: 'SVN' },
+        { name: 'Sourcetree' },
       ],
     },
     {
-      label: '형상 관리 · 협업',
-      description: '실무 및 프로젝트 버전 관리와 팀 협업 환경 운영',
-      items: [{ name: 'GitHub' }, { name: 'SVN' }, { name: 'Sourcetree' }],
-    },
-    {
       label: 'AI 개발 도구',
-      description: 'AI 기반 코드 작성·리팩토링 및 개발 생산성 향상',
       items: [
         { name: 'Codex' },
         { name: 'Antigravity' },

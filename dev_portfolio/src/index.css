@@ -50,13 +50,24 @@ nav {
   align-self: stretch;
   gap: 34px;
 }
-nav a {
+nav a,
+nav button {
   display: flex;
   align-items: center;
+  border: 0;
   border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
   color: #75837b;
   font-size: 14px;
   font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+nav a:hover,
+nav button:hover {
+  color: #275d49;
 }
 nav a[aria-current='page'] {
   color: #275d49;
@@ -66,15 +77,15 @@ nav a[aria-current='page'] {
   max-width: 1440px;
   min-height: calc(100vh - 135px);
   margin: auto;
-  padding: 65px 56px 80px;
+  padding: 44px 48px 64px;
   display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
-  gap: 40px;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 36px;
 }
 .sidebar {
   align-self: start;
   position: sticky;
-  top: 40px;
+  top: 32px;
 }
 .eyebrow {
   font-size: 11px;
@@ -85,30 +96,37 @@ nav a[aria-current='page'] {
 .profile-heading {
   display: flex;
   align-items: center;
-  margin-top: 25px;
-  gap: 15px;
+  margin-top: 8px;
+  gap: 16px;
 }
 .profile-avatar {
-  width: 165px;
-  height: 165px;
-  flex: 0 0 165px;
+  width: 120px;
+  height: 120px;
+  flex: 0 0 120px;
   border-radius: 50%;
   object-fit: cover;
   background: #e2eae3;
+  border: 2px solid #dce8de;
 }
 .profile-details {
   min-width: 0;
-  margin-top: -40px;
 }
 .sidebar h1 {
-  font-size: 23px;
-  letter-spacing: -0.05em;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  margin: 0 0 4px;
+}
+.profile-role {
   margin: 0 0 8px;
+  color: #377653;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
 }
 .profile-contact {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   color: #74877b;
   font-size: 12px;
   overflow-wrap: anywhere;
@@ -130,8 +148,10 @@ nav a[aria-current='page'] {
 .main-content {
   min-width: 0;
   background: #fff;
-  border: 1px solid #e8ece8;
-  padding: 48px 48px 52px;
+  border: 1px solid #e4eae5;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(34, 44, 51, 0.03);
+  padding: 40px 44px 48px;
 }
 .page-heading {
   padding-bottom: 32px;
@@ -350,6 +370,11 @@ nav a[aria-current='page'] {
   }
   .sidebar {
     position: static;
+  }
+  .profile-avatar {
+    width: 88px;
+    height: 88px;
+    flex: 0 0 88px;
   }
   .sidebar-line {
     margin: 15px 0;
