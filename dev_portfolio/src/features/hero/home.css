@@ -400,13 +400,34 @@
 /* 프로젝트 */
 .project-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(320px, calc((100% - 20px) / 2));
   gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 2px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #c5d8c8 #f1f5f2;
+}
+.project-list::-webkit-scrollbar {
+  height: 8px;
+}
+.project-list::-webkit-scrollbar-track {
+  background: #f1f5f2;
+  border-radius: 999px;
+}
+.project-list::-webkit-scrollbar-thumb {
+  background: #c5d8c8;
+  border-radius: 999px;
+}
+.project-list::-webkit-scrollbar-thumb:hover {
+  background: #9fbca4;
 }
 
 .project-card {
   width: 100%;
   min-height: 224px;
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -608,10 +629,35 @@
 
 .project-feature-head {
   display: flex;
+  justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 6px;
+}
+
+.project-feature-title-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-feature-video {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #ebf3ed;
+  color: #377653;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.project-feature-video:hover {
+  background: #dce8de;
+  color: #275d49;
 }
 
 .project-feature-head h6 {
@@ -763,6 +809,22 @@
 }
 
 /* 기술 스택 */
+.skill-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #527b60;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.skill-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #377653;
+}
+
 .skill-groups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -770,22 +832,36 @@
 }
 
 .skill-group {
-  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 20px;
   border: 1px solid #dce8de;
   border-radius: 10px;
   background: #f8faf8;
 }
 
+.skill-group-head {
+  margin-bottom: 12px;
+}
+
 .skill-group-label {
   margin: 0;
-  color: #527b60;
-  font-size: 12px;
+  color: #275d49;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
+}
+
+.skill-group-desc {
+  margin: 4px 0 0;
+  color: #65766c;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .skill-badges {
-  margin: 10px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
@@ -800,17 +876,27 @@
   border: 1px solid #d5e3d8;
   border-radius: 999px;
   background: #ffffff;
-  color: #2f4337;
+  color: #3f5347;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
   transition: background-color 0.15s ease, border-color 0.15s ease,
     transform 0.15s ease;
 }
+.skill-badge.is-primary {
+  border-color: #bfd9c5;
+  background: #e6f2ea;
+  color: #245744;
+  font-weight: 700;
+}
 .skill-badge:hover {
   background: #ebf3ed;
   border-color: #b5ceb9;
   transform: translateY(-1px);
+}
+.skill-badge.is-primary:hover {
+  background: #dcece1;
+  border-color: #9ec4a8;
 }
 
 /* 이력 */
@@ -911,17 +997,12 @@
 }
 
 @media (max-width: 720px) {
-  .project-list,
+  .project-list {
+    grid-auto-columns: minmax(260px, 86%);
+  }
   .skill-groups,
   .project-tech-grid,
-  .project-screenshot-note {
-  margin: -4px 0 12px;
-  color: #5f7066;
-  font-size: 12.5px;
-  line-height: 1.6;
-}
-
-.project-screenshot-list {
+  .project-screenshot-list {
     grid-template-columns: 1fr;
   }
   .project-arch-arrow {

@@ -10,6 +10,9 @@ import mauiEmailCode from '../assets/maui-email-code.png'
 import mauiEmailVerified from '../assets/maui-email-verified.png'
 import mauiSourcingUi from '../assets/maui-sourcing-ui.png'
 import mauiRegisterUi from '../assets/maui-register-ui.png'
+import unityMetabooks from '../assets/unity-metabooks.jpg'
+import unityMetaoasis from '../assets/unity-metaoasis.jpg'
+import unityMrElectric from '../assets/unity-mr-electric.png'
 
 // 첫 화면의 이력과 기술 요약을 수정하는 곳입니다.
 export type CareerExperienceItem = {
@@ -35,12 +38,24 @@ export type ProjectFeatureItem = {
   title: string
   summary: string
   details: string[]
+  videoUrl?: string
 }
 
 export type ProjectScreenshot = {
   src: string
   alt: string
   caption: string
+}
+
+export type SkillBadge = {
+  name: string
+  primary?: boolean
+}
+
+export type SkillGroup = {
+  label: string
+  description: string
+  items: SkillBadge[]
 }
 
 export type ProjectItem = {
@@ -50,7 +65,7 @@ export type ProjectItem = {
   detail: string
   stack: string
   techStack: ProjectTechItem[]
-  architecture: {
+  architecture?: {
     steps: ProjectArchStep[]
     description: string
   }
@@ -142,113 +157,12 @@ export const homeContent = {
   ] satisfies CareerItem[],
   projects: [
     {
-      id: 'shopmine-web-ui',
-      title: 'WinForms UI -> 웹 UI 전환 및 정산 관리 기능 개발',
-      type: '회사 프로젝트 · 샵마인',
-      detail:
-        '기존 WinForms UI를 웹 UI로 개편하고, 쇼핑몰별 정산 현황을 조회하는 통합 대시보드를 개발했습니다.',
-      stack: 'C# · WinForms · WebView2 · HTML/CSS · JS · Bootstrap',
-      techStack: [
-        {
-          category: '프레임워크',
-          tech: 'C# · WinForms · WebView2',
-          description:
-            '기존 Chromium 기반 내장 브라우저를 WebView2로 전환해 배포 용량을 줄이고 브라우저 제어·웹 자동화 안정성을 높였습니다.',
-        },
-        {
-          category: '웹 UI',
-          tech: 'HTML · CSS · JavaScript · Bootstrap',
-          description:
-            'WinForms 화면을 직관적인 웹 대시보드·조회 UI로 개편하고, 사용자 편의를 위해 라이트/다크 테마 전환을 지원했습니다.',
-        },
-        {
-          category: '데이터 연동',
-          tech: 'HTTP 요청 · C# 브릿지',
-          description:
-            '쇼핑몰별 주문·클레임·배송·정산 데이터를 HTTP 요청으로 직접 수집·가공해 WinForms 내 웹 UI와 연동했습니다.',
-        },
-        {
-          category: '성능 · 편의 개선',
-          tech: '리팩토링 · SQLite · JSON',
-          description:
-            '전체 데이터 반복 재수집 로직을 필요한 건만 처리하도록 정리하고, SQLite·JSON 기반 로컬 설정 관리 및 일괄 처리 기능을 확장했습니다.',
-        },
-      ],
-      architecture: {
-        steps: [
-          { layer: 'WebView2 웹 UI', role: 'HTML·JS 화면과 이벤트' },
-          { layer: 'C# 브릿지', role: 'UI ↔ WinForms 양방향 통신' },
-          { layer: '업무 로직', role: '필요 데이터 선별·가공' },
-          { layer: '쇼핑몰 HTTP', role: '주문·정산 데이터 수집' },
-        ],
-        description:
-          'WinForms 내 WebView2 컨테이너에서 사용자 이벤트를 전달받으면 C# 브릿지가 기존 주문·배송·정산 로직을 호출하고, 필요한 데이터만 선별 수집·가공해 웹 UI에 반영하도록 구성했습니다.',
-      },
-      features: [
-        {
-          status: '실제 구현',
-          title: '주문·클레임·배송 통합 홈 대시보드',
-          summary:
-            '신규주문·발송대기·클레임·배송 현황과 오류 계정 모니터링, 공지사항을 한 화면에서 통합 조회할 수 있도록 개편했습니다.',
-          details: [
-            '최근 14일 기준 주문·클레임·배송 현황 카드 및 쇼핑몰 계정별 오류 상태 실시간 확인',
-            '기존 WinForms 대비 직관적인 레이아웃으로 작업 흐름과 가독성 개선',
-          ],
-        },
-        {
-          status: '실제 구현',
-          title: '쇼핑몰 정산 내역 통합 조회 (BETA)',
-          summary:
-            'ESM·11번가·스마트스토어·쿠팡 등 여러 쇼핑몰의 정산 데이터를 HTTP로 직접 수집·가공해 통합 조회 화면을 구현했습니다.',
-          details: [
-            '계정·조회 기간별 매출기준·정산완료·정산미완료·구매미결정 요약 및 부가가치세 신고/판매진행 내역 탭 제공',
-            '매출/매입 내역 엑셀 다운로드 및 테마 전환(라이트/다크) 기능 지원',
-          ],
-        },
-      ],
-      screenshotsNote:
-        '기존 WinForms 프로그램의 대부분 기능 UI를 WebView2 기반 웹 화면으로 전환했으며, 아래 화면들은 그중 주요 사례 일부입니다.',
-      screenshots: [
-        {
-          src: shopmineHomeUi,
-          alt: '샵마인 WebView2 홈 대시보드 화면',
-          caption: '홈 대시보드 — 주문·클레임·배송 현황 및 계정 오류 모니터링',
-        },
-        {
-          src: shopmineSettlementUi,
-          alt: '샵마인 정산 관리 통합 조회 화면',
-          caption:
-            '정산 관리(BETA) — 스토어별 정산 내역 통합 조회 및 엑셀 다운로드',
-        },
-        {
-          src: shopminePrintUi,
-          alt: '샵마인 주문서 인쇄 웹 UI 화면',
-          caption: '주문서 인쇄 — 출력 대상·템플릿·방식 선택 및 미리보기',
-        },
-        {
-          src: shopmineExcelUi,
-          alt: '샵마인 엑셀 파일 생성 웹 UI 화면',
-          caption: '엑셀 파일 생성 — 양식·프리셋 관리 및 생성 옵션 미리보기',
-        },
-        {
-          src: shopmineColumnsUi,
-          alt: '샵마인 표시항목설정 웹 UI 화면',
-          caption: '표시항목설정 — 고정 컬럼·드래그 순서 변경 및 너비·색상 설정',
-        },
-        {
-          src: shopmineSettingsUi,
-          alt: '샵마인 고급설정 웹 UI 화면',
-          caption: '고급설정 — 현황 자동 수집·새로고침 주기 및 세부 동작 제어',
-        },
-      ],
-    },
-    {
       id: 'maui-webapi-portfolio',
       title: '앱 클라이언트 & REST API 연동 프로젝트',
       type: '개인 프로젝트 · 개발 진행 중',
       detail:
         '화면(MVVM)부터 REST API(CRUD·JWT 인증), MySQL 연동, IIS 배포까지 풀스택 전 과정을 직접 설계·구현하며 확장 중인 프로젝트입니다.',
-        stack: '.NET MAUI Blazor · ASP.NET Web API · MySQL · WindowServer · IIS · Hyper-V',
+      stack: '.NET MAUI Blazor · ASP.NET Web API · MySQL · WindowServer · IIS · Hyper-V',
       techStack: [
         {
           category: '클라이언트',
@@ -362,32 +276,257 @@ export const homeContent = {
         },
       ],
     },
-  ] satisfies ProjectItem[],
-  skills: [
     {
-      label: '언어 · 플랫폼',
-      items: ['C#', '.NET Framework', 'WinForms', '.NET MAUI'],
-    },
-    {
-      label: '웹 · 데이터',
-      items: [
-        'ASP.NET Web API',
-        'MySQL',
-        'SQLite',
-        'JavaScript',
-        'HTML',
-        'CSS',
+      id: 'shopmine-web-ui',
+      title: 'WinForms UI -> 웹 UI 전환 및 정산 관리 기능 개발',
+      type: '회사 프로젝트 · 샵마인',
+      detail:
+        '기존 WinForms UI를 웹 UI로 개편하고, 쇼핑몰별 정산 현황을 조회하는 통합 대시보드를 개발했습니다.',
+      stack: 'C# · WinForms · WebView2 · HTML/CSS · JS · Bootstrap',
+      techStack: [
+        {
+          category: '프레임워크',
+          tech: 'C# · WinForms · WebView2',
+          description:
+            '기존 Chromium 기반 내장 브라우저를 WebView2로 전환해 배포 용량을 줄이고 브라우저 제어·웹 자동화 안정성을 높였습니다.',
+        },
+        {
+          category: '웹 UI',
+          tech: 'HTML · CSS · JavaScript · Bootstrap',
+          description:
+            'WinForms 화면을 직관적인 웹 대시보드·조회 UI로 개편하고, 사용자 편의를 위해 라이트/다크 테마 전환을 지원했습니다.',
+        },
+        {
+          category: '데이터 연동',
+          tech: 'HTTP 요청 · C# 브릿지',
+          description:
+            '쇼핑몰별 주문·클레임·배송·정산 데이터를 HTTP 요청으로 직접 수집·가공해 WinForms 내 웹 UI와 연동했습니다.',
+        },
+        {
+          category: '성능 · 편의 개선',
+          tech: '리팩토링 · SQLite · JSON',
+          description:
+            '전체 데이터 반복 재수집 로직을 필요한 건만 처리하도록 정리하고, SQLite·JSON 기반 로컬 설정 관리 및 일괄 처리 기능을 확장했습니다.',
+        },
+      ],
+      architecture: {
+        steps: [
+          { layer: 'WebView2 웹 UI', role: 'HTML·JS 화면과 이벤트' },
+          { layer: 'C# 브릿지', role: 'UI ↔ WinForms 양방향 통신' },
+          { layer: '업무 로직', role: '필요 데이터 선별·가공' },
+          { layer: '쇼핑몰 HTTP', role: '주문·정산 데이터 수집' },
+        ],
+        description:
+          'WinForms 내 WebView2 컨테이너에서 사용자 이벤트를 전달받으면 C# 브릿지가 기존 주문·배송·정산 로직을 호출하고, 필요한 데이터만 선별 수집·가공해 웹 UI에 반영하도록 구성했습니다.',
+      },
+      features: [
+        {
+          status: '실제 구현',
+          title: '주문·클레임·배송 통합 홈 대시보드',
+          summary:
+            '신규주문·발송대기·클레임·배송 현황과 오류 계정 모니터링, 공지사항을 한 화면에서 통합 조회할 수 있도록 개편했습니다.',
+          details: [
+            '최근 14일 기준 주문·클레임·배송 현황 카드 및 쇼핑몰 계정별 오류 상태 실시간 확인',
+            '기존 WinForms 대비 직관적인 레이아웃으로 작업 흐름과 가독성 개선',
+          ],
+        },
+        {
+          status: '실제 구현',
+          title: '쇼핑몰 정산 내역 통합 조회 (BETA)',
+          summary:
+            'ESM·11번가·스마트스토어·쿠팡 등 여러 쇼핑몰의 정산 데이터를 HTTP로 직접 수집·가공해 통합 조회 화면을 구현했습니다.',
+          details: [
+            '계정·조회 기간별 매출기준·정산완료·정산미완료·구매미결정 요약 및 부가가치세 신고/판매진행 내역 탭 제공',
+            '매출/매입 내역 엑셀 다운로드 및 테마 전환(라이트/다크) 기능 지원',
+          ],
+        },
+      ],
+      screenshotsNote:
+        '기존 WinForms 프로그램의 대부분 기능 UI를 WebView2 기반 웹 화면으로 전환했으며, 아래 화면들은 그중 주요 사례 일부입니다.',
+      screenshots: [
+        {
+          src: shopmineHomeUi,
+          alt: '샵마인 WebView2 홈 대시보드 화면',
+          caption: '홈 대시보드 — 주문·클레임·배송 현황 및 계정 오류 모니터링',
+        },
+        {
+          src: shopmineSettlementUi,
+          alt: '샵마인 정산 관리 통합 조회 화면',
+          caption:
+            '정산 관리(BETA) — 스토어별 정산 내역 통합 조회 및 엑셀 다운로드',
+        },
+        {
+          src: shopminePrintUi,
+          alt: '샵마인 주문서 인쇄 웹 UI 화면',
+          caption: '주문서 인쇄 — 출력 대상·템플릿·방식 선택 및 미리보기',
+        },
+        {
+          src: shopmineExcelUi,
+          alt: '샵마인 엑셀 파일 생성 웹 UI 화면',
+          caption: '엑셀 파일 생성 — 양식·프리셋 관리 및 생성 옵션 미리보기',
+        },
+        {
+          src: shopmineColumnsUi,
+          alt: '샵마인 표시항목설정 웹 UI 화면',
+          caption: '표시항목설정 — 고정 컬럼·드래그 순서 변경 및 너비·색상 설정',
+        },
+        {
+          src: shopmineSettingsUi,
+          alt: '샵마인 고급설정 웹 UI 화면',
+          caption: '고급설정 — 현황 자동 수집·새로고침 주기 및 세부 동작 제어',
+        },
       ],
     },
     {
-      label: '도구 · 환경',
-      items: ['WebView2', 'Fiddler', 'IIS', 'Windows Server', 'GitHub'],
+      id: 'unity-ar-vr',
+      title: 'Unity AR · VR · 메타버스 프로젝트',
+      type: '교육 프로젝트 · Unity · C#',
+      detail:
+        'Photon 멀티플레이 서점 메타버스, AWS 서버리스 연동 기업 예약 시스템, HoloLens 2 혼합현실 교육 콘텐츠를 구현했습니다.',
+      stack: 'Unity · C# · Photon · AWS · WinForms · HoloLens 2',
+      techStack: [
+        {
+          category: '엔진 · 언어',
+          tech: 'Unity · C#',
+          description:
+            '3D 가상 공간 탐색과 Physics, Navigation, Animator, iTween 기반 상호작용 및 시뮬레이션 동작을 구현했습니다.',
+        },
+        {
+          category: '멀티플레이',
+          tech: 'Photon',
+          description:
+            '다중 사용자 이동·애니메이션 동기화, 사용자 간 채팅 및 팀 배정·역할 수행 미니게임을 구현했습니다.',
+        },
+        {
+          category: '클라우드 · 관리',
+          tech: 'AWS · WinForms',
+          description:
+            'API Gateway·Lambda·DynamoDB·Cognito로 예약·상담 정보를 등록·조회하고, WinForms 관리자 프로그램과 연동했습니다.',
+        },
+        {
+          category: '혼합현실 (MR)',
+          tech: 'HoloLens 2 · MRTK',
+          description:
+            'Mixed Reality Toolkit 입력과 Physics.OverlapBox를 활용해 전등 교체 과정 체험형 교육 콘텐츠를 구현했습니다.',
+        },
+      ],
+      features: [
+        {
+          status: '실제 구현',
+          title: '메타북스 — 멀티플레이어 서점 메타버스',
+          videoUrl: 'https://www.youtube.com/watch?v=pR364rEc-bw',
+          summary:
+            '교보문고 광화문점을 참고한 가상 서점에서 이용자들이 함께 공간을 탐색하고, 도서 검색과 게임·채팅을 이용할 수 있도록 구현했습니다.',
+          details: [
+            'Photon 멀티플레이·채팅: 플레이어 이동·애니메이션 동기화 및 사용자 간 채팅 구현',
+            '팀 게임 및 서점 콘텐츠: 팀 배정·역할 수행 미니게임, 도서 검색·찜, 베스트셀러 전시, Navigation 기반 NPC·도서 이동 구현',
+            '성능 개선: 버텍스가 많은 장면의 프레임 저하를 직접 분석·개선하고 Occlusion Culling과 Sprite Atlas 활용',
+          ],
+        },
+        {
+          status: '실제 구현',
+          title: '메타오아시스 — 기업 메타버스 예약·상담 시스템',
+          videoUrl: 'https://www.youtube.com/watch?v=tKFKMRP0ilU',
+          summary:
+            '특정 기업을 배경으로 한 가상 공간을 탐색하고, 이용자가 상담을 예약할 수 있도록 구현한 메타버스 프로젝트입니다.',
+          details: [
+            'Unity 클라이언트: Photon 동기화·채팅·로딩 표시와 플레이어·NPC 움직임, 외부 URL 연결 구현',
+            '예약·상담 연동: API Gateway·Lambda를 통해 DynamoDB에 예약 정보 등록·조회 (Cognito 연동)',
+            '관리자 프로그램: WinForms에서 DynamoDB 데이터를 불러와 조회·정렬하고 수정 내용을 저장하도록 구현',
+          ],
+        },
+        {
+          status: '실제 구현',
+          title: 'MR 전기안전 — HoloLens 2 기반 전등 교체 교육',
+          videoUrl: 'https://www.youtube.com/watch?v=SKO7A1110sM',
+          summary:
+            'HoloLens 2에서 안내에 따라 전등 교체 과정을 직접 수행하며 익힐 수 있도록 구현한 혼합현실 교육 콘텐츠입니다.',
+          details: [
+            '전등 조작: MRTK 버튼 입력으로 전등을 켜고 끄며 교체 과정에 맞춘 애니메이션 제어',
+            '자동 위치 맞춤: Physics.OverlapBox로 교체 위치의 전등을 감지하고 자동 정렬하도록 구현',
+          ],
+        },
+      ],
+      screenshots: [
+        {
+          src: unityMetabooks,
+          alt: '메타북스 멀티플레이 서점 및 팀 게임 화면',
+          caption: '메타북스 — 멀티플레이 서점 및 팀 게임 시연 화면',
+        },
+        {
+          src: unityMetaoasis,
+          alt: '메타오아시스 기업 메타버스 예약·상담 시연 화면',
+          caption: '메타오아시스 — 기업 메타버스 예약·상담 시연 화면',
+        },
+        {
+          src: unityMrElectric,
+          alt: 'MR 전기안전 HoloLens 2 전등 교체 교육 화면',
+          caption: 'MR 전기안전 — HoloLens 2 전등 교체 교육 시뮬레이션 화면',
+        },
+      ],
+    },
+  ] as ProjectItem[],
+  skills: [
+    {
+      label: '언어 · 플랫폼',
+      description: '실무 데스크탑 솔루션 및 크로스 플랫폼·3D 클라이언트 개발',
+      items: [
+        { name: 'C#' },
+        { name: '.NET Framework' },
+        { name: 'WinForms' },
+        { name: '.NET MAUI Blazor' },
+        { name: 'Unity' },
+      ],
     },
     {
-      label: 'AI 도구',
-      items: ['Codex', 'Antigravity', 'GitHub Copilot'],
+      label: '백엔드 · 데이터',
+      description: 'REST API(CRUD·인증) 설계 및 RDBMS 데이터 처리',
+      items: [
+        { name: 'ASP.NET Web API' },
+        { name: 'REST API' },
+        { name: 'JWT' },
+        { name: 'MySQL' },
+        { name: 'Dapper' },
+        { name: 'SQLite' },
+      ],
     },
-  ],
+    {
+      label: '웹 UI · 자동화',
+      description: '내장 웹 UI 전환 및 HTTP 패킷 분석·웹 자동화 구현',
+      items: [
+        { name: 'WebView2' },
+        { name: 'JavaScript' },
+        { name: 'HTML · CSS' },
+        { name: 'Bootstrap' },
+        { name: 'Fiddler' },
+      ],
+    },
+    {
+      label: '인프라 · 클라우드',
+      description: 'Windows Server/IIS API 배포 및 클라우드 서비스 연동',
+      items: [
+        { name: 'Windows Server' },
+        { name: 'IIS' },
+        { name: 'Hyper-V' },
+        { name: '가비아 도메인' },
+        { name: 'AWS (Lambda · DynamoDB)' },
+      ],
+    },
+    {
+      label: '형상 관리 · 협업',
+      description: '실무 및 프로젝트 버전 관리와 팀 협업 환경 운영',
+      items: [{ name: 'GitHub' }, { name: 'SVN' }, { name: 'Sourcetree' }],
+    },
+    {
+      label: 'AI 개발 도구',
+      description: 'AI 기반 코드 작성·리팩토링 및 개발 생산성 향상',
+      items: [
+        { name: 'Codex' },
+        { name: 'Antigravity' },
+        { name: 'GitHub Copilot' },
+      ],
+    },
+  ] as SkillGroup[],
   history: [
     {
       label: '교육',

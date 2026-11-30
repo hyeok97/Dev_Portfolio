@@ -178,11 +178,17 @@ export default function Home() {
         <div className="skill-groups">
           {homeContent.skills.map((group) => (
             <div className="skill-group" key={group.label}>
-              <h4 className="skill-group-label">{group.label}</h4>
+              <div className="skill-group-head">
+                <h4 className="skill-group-label">{group.label}</h4>
+                <p className="skill-group-desc">{group.description}</p>
+              </div>
               <ul className="skill-badges" aria-label={group.label}>
                 {group.items.map((item) => (
-                  <li className="skill-badge" key={item}>
-                    {item}
+                  <li
+                    className={`skill-badge${item.primary ? ' is-primary' : ''}`}
+                    key={item.name}
+                  >
+                    {item.name}
                   </li>
                 ))}
               </ul>
@@ -354,30 +360,36 @@ export default function Home() {
                 </div>
               </section>
 
-              <section className="project-modal-section">
-                <h5>설계 방향 및 구성</h5>
-                <div
-                  className="project-arch-flow"
-                  aria-label="계층 구조 흐름"
-                >
-                  {selectedProject.architecture.steps.map((step, index) => (
-                    <Fragment key={step.layer}>
-                      <div className="project-arch-node">
-                        <strong>{step.layer}</strong>
-                        <span>{step.role}</span>
-                      </div>
-                      {index < selectedProject.architecture.steps.length - 1 && (
-                        <span className="project-arch-arrow" aria-hidden="true">
-                          ↔
-                        </span>
-                      )}
-                    </Fragment>
-                  ))}
-                </div>
-                <p className="project-arch-desc">
-                  {selectedProject.architecture.description}
-                </p>
-              </section>
+              {selectedProject.architecture && (
+                <section className="project-modal-section">
+                  <h5>설계 방향 및 구성</h5>
+                  <div
+                    className="project-arch-flow"
+                    aria-label="계층 구조 흐름"
+                  >
+                    {selectedProject.architecture.steps.map((step, index) => (
+                      <Fragment key={step.layer}>
+                        <div className="project-arch-node">
+                          <strong>{step.layer}</strong>
+                          <span>{step.role}</span>
+                        </div>
+                        {index <
+                          selectedProject.architecture!.steps.length - 1 && (
+                          <span
+                            className="project-arch-arrow"
+                            aria-hidden="true"
+                          >
+                            ↔
+                          </span>
+                        )}
+                      </Fragment>
+                    ))}
+                  </div>
+                  <p className="project-arch-desc">
+                    {selectedProject.architecture.description}
+                  </p>
+                </section>
+              )}
 
               <section className="project-modal-section">
                 <h5>구현 기능 및 UI</h5>
@@ -388,13 +400,25 @@ export default function Home() {
                       key={feature.title}
                     >
                       <div className="project-feature-head">
-                        <span
-                          className="project-feature-badge"
-                          data-status={feature.status}
-                        >
-                          {feature.status}
-                        </span>
-                        <h6>{feature.title}</h6>
+                        <div className="project-feature-title-group">
+                          <span
+                            className="project-feature-badge"
+                            data-status={feature.status}
+                          >
+                            {feature.status}
+                          </span>
+                          <h6>{feature.title}</h6>
+                        </div>
+                        {feature.videoUrl && (
+                          <a
+                            className="project-feature-video"
+                            href={feature.videoUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            시연 영상 ↗
+                          </a>
+                        )}
                       </div>
                       <p className="project-feature-summary">
                         {feature.summary}
