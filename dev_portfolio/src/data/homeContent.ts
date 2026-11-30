@@ -1,0 +1,411 @@
+import shopmineHomeUi from '../assets/shopmine-home-ui.jpg'
+import shopmineSettlementUi from '../assets/shopmine-settlement-ui.png'
+import shopminePrintUi from '../assets/shopmine-print-ui.png'
+import shopmineExcelUi from '../assets/shopmine-excel-ui.jpg'
+import shopmineColumnsUi from '../assets/shopmine-columns-ui.jpg'
+import shopmineSettingsUi from '../assets/shopmine-settings-ui.jpg'
+import mauiDatalabUi from '../assets/maui-datalab-ui.png'
+import mauiSignupUi from '../assets/maui-signup-ui.png'
+import mauiEmailCode from '../assets/maui-email-code.png'
+import mauiEmailVerified from '../assets/maui-email-verified.png'
+import mauiSourcingUi from '../assets/maui-sourcing-ui.png'
+import mauiRegisterUi from '../assets/maui-register-ui.png'
+
+// 첫 화면의 이력과 기술 요약을 수정하는 곳입니다.
+export type CareerExperienceItem = {
+  title: string
+  details: string[]
+  result?: string
+  tags?: string[]
+}
+
+export type ProjectTechItem = {
+  category: string
+  tech: string
+  description: string
+}
+
+export type ProjectArchStep = {
+  layer: string
+  role: string
+}
+
+export type ProjectFeatureItem = {
+  status: string
+  title: string
+  summary: string
+  details: string[]
+}
+
+export type ProjectScreenshot = {
+  src: string
+  alt: string
+  caption: string
+}
+
+export type ProjectItem = {
+  id: string
+  title: string
+  type: string
+  detail: string
+  stack: string
+  techStack: ProjectTechItem[]
+  architecture: {
+    steps: ProjectArchStep[]
+    description: string
+  }
+  features: ProjectFeatureItem[]
+  screenshotsNote?: string
+  screenshots?: ProjectScreenshot[]
+}
+
+export type CareerItem = {
+  id: string
+  company: string
+  companyUrl?: string
+  role: string
+  period: string
+  duration: string
+  location: string
+  overview: string
+  highlights: string[]
+  experience: CareerExperienceItem[]
+}
+
+export const homeContent = {
+  summary:
+    '익숙한 방식에 머물지 않고, 새로운 기술을 직접 시도하며 더 나은 해결 방법을 찾아가는 것을 좋아합니다.',
+  // 경력이 추가되면 이 배열에 항목을 추가하세요.
+  careers: [
+    {
+      id: 'shopmine',
+      company: '샵마인',
+      companyUrl: 'https://www.shopmine.co.kr/sm/',
+      role: '개발팀 · 대리 · 솔루션',
+      period: '2023.02 ~ 재직중',
+      duration: '3년 10개월',
+      location: '인천',
+      overview:
+        '온라인 쇼핑몰 주문·배송 통합 관리 Windows 응용 프로그램 개발·유지보수 및 CS 업무.',
+      highlights: [
+        'C#·.NET Framework WinForms 주문·배송 솔루션 개발 및 유지보수',
+        'HTTP 패킷 분석 기반 로그인 자동화로 연동 문의 90% 이상 감소',
+        'WebView2 전환 및 HTML·JS 웹 UI 개편, 알림톡·배송대행지 자동화 구축',
+      ],
+      experience: [
+        {
+          title: 'HTTP 패킷 분석 기반 쇼핑몰 로그인 자동화 및 연동 안정화',
+          details: [
+            'Fiddler로 로그인 과정의 HTTP 요청·응답 패킷과 인증 쿠키 흐름을 분석해 로그인 정보와 쿠키를 저장·재사용·갱신하는 로직을 구축했습니다.',
+            '세션 만료 시 자동 재인증과 쿠키 갱신이 이루어지도록 처리하고, 반복적인 2단계 인증 및 IP 변경 시 발생하는 추가 인증 문제를 해결했습니다.',
+          ],
+          result:
+            '여러 쇼핑몰에서 하루 20건 이상 접수되던 연동 불편 문의 90% 이상 감소',
+          tags: ['C#', 'HTTP', 'Fiddler', 'Cookie · Session'],
+        },
+        {
+          title: 'WebView2·웹 UI 전환 및 기존 처리 흐름 리팩토링',
+          details: [
+            '기존 Chromium 기반 내장 브라우저를 WebView2로 전환해 배포 용량을 줄이고 브라우저 제어·웹 자동화 안정성을 높였습니다.',
+            'WinForms UI를 HTML·CSS·JavaScript·Bootstrap 기반 웹 UI로 개편하고, 불필요한 로직과 전체 데이터 반복 재수집 흐름을 필요한 건만 처리하도록 정리했습니다.',
+            'SQLite·JSON 기반 로컬 설정 관리, 일괄 처리, 매크로 등 사용자 요청에 맞춘 업무 편의 기능을 확장했습니다.',
+          ],
+          result: '배포 용량 절감 및 웹 UI 기반 작업 효율·처리 흐름 개선',
+          tags: ['WebView2', 'HTML · CSS', 'JavaScript', 'Bootstrap', 'SQLite'],
+        },
+        {
+          title: '쇼핑몰 데이터 수집 유지보수 및 통계 통합 조회 화면 개발',
+          details: [
+            '쇼핑몰 패킷 구조 변경 시 HTTP 패킷을 재분석해 수집 로직을 수정하고, 다중 처리를 제한하는 쇼핑몰 환경의 비동기 요청 흐름을 제어했습니다.',
+            '쇼핑몰별 통계 데이터를 HTTP 요청으로 직접 수집·가공하고, WinForms 내 HTML 기반 통계 화면을 개발해 여러 쇼핑몰·계정의 통계를 한 화면에서 통합 조회할 수 있도록 했습니다.',
+          ],
+          tags: ['C#', 'Async · Await', 'HTTP', 'HTML'],
+        },
+        {
+          title: '배송대행지 웹 자동화 안정화 및 편의 기능 확장',
+          details: [
+            '배송대행지 웹 페이지 정보 자동 입력 기능을 개발·유지보수하며 로그인과 페이지 로딩 등 공통 로직을 함수로 모듈화했습니다.',
+            '사용자별 인터넷 속도 차이로 발생하던 자동화 동작 오류를 안정화하고, 고객 요청에 맞춰 페이지별 자동화 및 업무 편의 기능을 지속 추가했습니다.',
+          ],
+          tags: ['WebView2', 'JavaScript', '웹 자동화'],
+        },
+        {
+          title: '주문·배송 알림톡 발송 UI 및 서버 발송 프로그램 구현',
+          details: [
+            '주문·배송 알림톡 발송 UI를 구성하고 알림톡 API의 요청·응답 구조와 실제 발송 동작을 검증해 연동 로직을 개발했습니다.',
+            '이를 기반으로 Windows Server 환경에서 실제 메시지 발송을 처리하는 서버 발송 프로그램을 구현했습니다.',
+          ],
+          tags: ['C#', 'REST API', 'Windows Server'],
+        },
+      ],
+    },
+  ] satisfies CareerItem[],
+  projects: [
+    {
+      id: 'shopmine-web-ui',
+      title: 'WinForms UI -> 웹 UI 전환 및 정산 관리 기능 개발',
+      type: '회사 프로젝트 · 샵마인',
+      detail:
+        '기존 WinForms UI를 웹 UI로 개편하고, 쇼핑몰별 정산 현황을 조회하는 통합 대시보드를 개발했습니다.',
+      stack: 'C# · WinForms · WebView2 · HTML/CSS · JS · Bootstrap',
+      techStack: [
+        {
+          category: '프레임워크',
+          tech: 'C# · WinForms · WebView2',
+          description:
+            '기존 Chromium 기반 내장 브라우저를 WebView2로 전환해 배포 용량을 줄이고 브라우저 제어·웹 자동화 안정성을 높였습니다.',
+        },
+        {
+          category: '웹 UI',
+          tech: 'HTML · CSS · JavaScript · Bootstrap',
+          description:
+            'WinForms 화면을 직관적인 웹 대시보드·조회 UI로 개편하고, 사용자 편의를 위해 라이트/다크 테마 전환을 지원했습니다.',
+        },
+        {
+          category: '데이터 연동',
+          tech: 'HTTP 요청 · C# 브릿지',
+          description:
+            '쇼핑몰별 주문·클레임·배송·정산 데이터를 HTTP 요청으로 직접 수집·가공해 WinForms 내 웹 UI와 연동했습니다.',
+        },
+        {
+          category: '성능 · 편의 개선',
+          tech: '리팩토링 · SQLite · JSON',
+          description:
+            '전체 데이터 반복 재수집 로직을 필요한 건만 처리하도록 정리하고, SQLite·JSON 기반 로컬 설정 관리 및 일괄 처리 기능을 확장했습니다.',
+        },
+      ],
+      architecture: {
+        steps: [
+          { layer: 'WebView2 웹 UI', role: 'HTML·JS 화면과 이벤트' },
+          { layer: 'C# 브릿지', role: 'UI ↔ WinForms 양방향 통신' },
+          { layer: '업무 로직', role: '필요 데이터 선별·가공' },
+          { layer: '쇼핑몰 HTTP', role: '주문·정산 데이터 수집' },
+        ],
+        description:
+          'WinForms 내 WebView2 컨테이너에서 사용자 이벤트를 전달받으면 C# 브릿지가 기존 주문·배송·정산 로직을 호출하고, 필요한 데이터만 선별 수집·가공해 웹 UI에 반영하도록 구성했습니다.',
+      },
+      features: [
+        {
+          status: '실제 구현',
+          title: '주문·클레임·배송 통합 홈 대시보드',
+          summary:
+            '신규주문·발송대기·클레임·배송 현황과 오류 계정 모니터링, 공지사항을 한 화면에서 통합 조회할 수 있도록 개편했습니다.',
+          details: [
+            '최근 14일 기준 주문·클레임·배송 현황 카드 및 쇼핑몰 계정별 오류 상태 실시간 확인',
+            '기존 WinForms 대비 직관적인 레이아웃으로 작업 흐름과 가독성 개선',
+          ],
+        },
+        {
+          status: '실제 구현',
+          title: '쇼핑몰 정산 내역 통합 조회 (BETA)',
+          summary:
+            'ESM·11번가·스마트스토어·쿠팡 등 여러 쇼핑몰의 정산 데이터를 HTTP로 직접 수집·가공해 통합 조회 화면을 구현했습니다.',
+          details: [
+            '계정·조회 기간별 매출기준·정산완료·정산미완료·구매미결정 요약 및 부가가치세 신고/판매진행 내역 탭 제공',
+            '매출/매입 내역 엑셀 다운로드 및 테마 전환(라이트/다크) 기능 지원',
+          ],
+        },
+      ],
+      screenshotsNote:
+        '기존 WinForms 프로그램의 대부분 기능 UI를 WebView2 기반 웹 화면으로 전환했으며, 아래 화면들은 그중 주요 사례 일부입니다.',
+      screenshots: [
+        {
+          src: shopmineHomeUi,
+          alt: '샵마인 WebView2 홈 대시보드 화면',
+          caption: '홈 대시보드 — 주문·클레임·배송 현황 및 계정 오류 모니터링',
+        },
+        {
+          src: shopmineSettlementUi,
+          alt: '샵마인 정산 관리 통합 조회 화면',
+          caption:
+            '정산 관리(BETA) — 스토어별 정산 내역 통합 조회 및 엑셀 다운로드',
+        },
+        {
+          src: shopminePrintUi,
+          alt: '샵마인 주문서 인쇄 웹 UI 화면',
+          caption: '주문서 인쇄 — 출력 대상·템플릿·방식 선택 및 미리보기',
+        },
+        {
+          src: shopmineExcelUi,
+          alt: '샵마인 엑셀 파일 생성 웹 UI 화면',
+          caption: '엑셀 파일 생성 — 양식·프리셋 관리 및 생성 옵션 미리보기',
+        },
+        {
+          src: shopmineColumnsUi,
+          alt: '샵마인 표시항목설정 웹 UI 화면',
+          caption: '표시항목설정 — 고정 컬럼·드래그 순서 변경 및 너비·색상 설정',
+        },
+        {
+          src: shopmineSettingsUi,
+          alt: '샵마인 고급설정 웹 UI 화면',
+          caption: '고급설정 — 현황 자동 수집·새로고침 주기 및 세부 동작 제어',
+        },
+      ],
+    },
+    {
+      id: 'maui-webapi-portfolio',
+      title: '앱 클라이언트 & REST API 연동 프로젝트',
+      type: '개인 프로젝트 · 개발 진행 중',
+      detail:
+        '화면(MVVM)부터 REST API(CRUD·JWT 인증), MySQL 연동, IIS 배포까지 풀스택 전 과정을 직접 설계·구현하며 확장 중인 프로젝트입니다.',
+        stack: '.NET MAUI Blazor · ASP.NET Web API · MySQL · WindowServer · IIS · Hyper-V',
+      techStack: [
+        {
+          category: '클라이언트',
+          tech: '.NET MAUI Blazor',
+          description:
+            'Blazor와 Bootstrap으로 UI를 구성하고, MVVM 패턴으로 View(화면·이벤트)와 ViewModel(상태·동작)을 분리했습니다.',
+        },
+        {
+          category: '백엔드',
+          tech: 'ASP.NET Web API',
+          description:
+            'REST API 기반 CRUD와 Swagger 테스트를 구성하고, JWT 인증 및 이메일 인증번호 발송·검증을 구현했습니다.',
+        },
+        {
+          category: '데이터베이스',
+          tech: 'MySQL · Dapper',
+          description:
+            'Dapper를 활용해 회원·인증·데이터 저장 및 조회 CRUD를 처리했습니다.',
+        },
+        {
+          category: '데이터 수집',
+          tech: 'HTTP 스크래핑',
+          description:
+            'HTTP 요청으로 네이버 데이터랩 인기 검색어를 수집·가공해 조회 화면에 연결했습니다.',
+        },
+        {
+          category: '서버 · 배포',
+          tech: 'Windows Server · IIS · 가비아 도메인',
+          description:
+            'Hyper-V 가상 머신에 IIS를 구축해 ASP.NET Web API를 배포하고, 가비아에서 구매한 도메인을 연결해 외부에서도 도메인 기반으로 접근할 수 있도록 구성했습니다. (개인 PC 기반 서버로 동작하여 접속이 원활하지 않거나 열리지 않을 수 있습니다.)',
+        },
+        {
+          category: '협업 · AI 도구',
+          tech: 'GitHub · Sourcetree · Codex · Antigravity',
+          description:
+            '형상 관리와 AI 개발 도구를 활용해 설계·구현·테스트를 진행했습니다.',
+        },
+      ],
+      architecture: {
+        steps: [
+          { layer: 'View', role: 'Razor 화면과 이벤트' },
+          { layer: 'ViewModel', role: '화면 동작과 상태' },
+          { layer: 'Core', role: '업무 흐름과 서비스 연결' },
+          { layer: 'AB.* 서비스', role: 'HTTP 통신과 외부 연동' },
+        ],
+        description:
+          'View → ViewModel → Core → AB.* 서비스 순으로 역할을 분리하고, Core와 서비스 계층은 Hub.Abstraction의 공통 모델·인터페이스를 참조하도록 설계했습니다.',
+      },
+      features: [
+        {
+          status: '실제 구현',
+          title: '계정 · 인증 REST API 및 CRUD',
+          summary:
+            '회원가입, 로그인(JWT), 계정 찾기, 이메일 인증번호 발송·검증 API와 MySQL 저장·조회 기능을 구현했습니다.',
+          details: [
+            '아이디 중복 확인, 비밀번호·연락처 입력 및 이메일 인증번호 검증 흐름 구현',
+            'Swagger를 통한 REST API 요청·응답 검증 및 IIS · 가비아 도메인 연결 배포 (개인 PC 서버 특성상 상시 열리지 않을 수 있음)',
+          ],
+        },
+        {
+          status: '실제 구현',
+          title: '네이버 데이터랩 인기 검색어 수집',
+          summary:
+            'HTTP 요청으로 일간·카테고리별 인기 검색어를 수집하고 MAUI Blazor 화면에 표시합니다.',
+          details: [
+            '기간 및 카테고리 조건에 따른 인기 검색어 순위 데이터 수집·가공',
+          ],
+        },
+        {
+          status: 'UI 구성 · 샘플 데이터',
+          title: '상품 검색 및 등록 관리 UI',
+          summary:
+            '향후 기능 확장을 위해 상품 소싱 검색과 마켓 등록 관리 화면을 구성했습니다.',
+          details: [
+            '검색 필터·비교 카드 및 등록 대상 선택·일괄 등록 테이블 UI 구성',
+          ],
+        },
+      ],
+      screenshotsNote:
+        '실제 구현된 데이터랩 수집·이메일 인증 화면과, 확장용으로 구성한 상품 소싱·등록 UI 프로토타입 화면입니다.',
+      screenshots: [
+        {
+          src: mauiDatalabUi,
+          alt: '네이버 데이터랩 인기 검색어 수집 화면',
+          caption: '데이터랩 홈 — 일간·카테고리별 인기 검색어 수집 및 조회',
+        },
+        {
+          src: mauiSignupUi,
+          alt: '회원가입 및 이메일 인증 요청 화면',
+          caption: '회원가입 — 중복 확인 및 이메일 인증번호 요청 UI',
+        },
+        {
+          src: mauiEmailCode,
+          alt: '인증번호 메일 수신 화면',
+          caption: '이메일 인증 — 서버에서 발송된 인증번호 메일 수신 확인',
+        },
+        {
+          src: mauiEmailVerified,
+          alt: '이메일 인증 완료 알림 화면',
+          caption: '인증 완료 — 인증번호 검증 후 완료 처리',
+        },
+        {
+          src: mauiSourcingUi,
+          alt: '상품 소싱 검색 UI 샘플 화면',
+          caption: '상품 소싱 검색 UI — 마켓·가격 필터 및 비교 화면 (샘플)',
+        },
+        {
+          src: mauiRegisterUi,
+          alt: '상품 등록 관리 UI 샘플 화면',
+          caption: '상품 등록 UI — 등록 대상 선택 및 상태 관리 화면 (샘플)',
+        },
+      ],
+    },
+  ] satisfies ProjectItem[],
+  skills: [
+    {
+      label: '언어 · 플랫폼',
+      items: ['C#', '.NET Framework', 'WinForms', '.NET MAUI'],
+    },
+    {
+      label: '웹 · 데이터',
+      items: [
+        'ASP.NET Web API',
+        'MySQL',
+        'SQLite',
+        'JavaScript',
+        'HTML',
+        'CSS',
+      ],
+    },
+    {
+      label: '도구 · 환경',
+      items: ['WebView2', 'Fiddler', 'IIS', 'Windows Server', 'GitHub'],
+    },
+    {
+      label: 'AI 도구',
+      items: ['Codex', 'Antigravity', 'GitHub Copilot'],
+    },
+  ],
+  history: [
+    {
+      label: '교육',
+      title: 'VR·AR 콘텐츠 제작 교육',
+      detail: '영진직업전문학교 과정 이수',
+      period: '2022.07 ~ 2023.01',
+    },
+    {
+      label: '학력',
+      title: '김포대학교 전기자동차과',
+      detail: '졸업',
+      period: '2020.03 ~ 2022.02',
+    },
+    {
+      label: '학력',
+      title: '중부대학교 경찰행정학과',
+      detail: '중퇴 (4년제)',
+      period: '',
+    },
+  ],
+}

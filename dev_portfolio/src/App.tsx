@@ -1,28 +1,37 @@
 import { useEffect, useState } from 'react'
-import { navigation, pageFromHash } from './app/navigation'
-import Layout from './layout/Layout'
-import HomePage from './features/home/HomePage'
-import WorkPage from './features/work/WorkPage'
-import AboutPage from './features/about/AboutPage'
+import Header from './layout/Header'
+import Footer from './layout/Footer'
+import Sidebar from './layout/Sidebar'
+import Home from './features/hero/Home'
+import './index.css'
+
+function currentPage() {
+  const page = window.location.hash.replace(/^#\/?/, '')
+  return page === 'about' ? 'home' : page || 'home'
+}
 
 export default function App() {
-  const [page, setPage] = useState(() => pageFromHash(window.location.hash))
+  const [page, setPage] = useState(currentPage)
 
   useEffect(() => {
-    const updatePage = () => {
-      if (window.location.hash && !window.location.hash.startsWith('#/')) return
-      setPage(pageFromHash(window.location.hash))
+    function handleNavigation() {
+      setPage(currentPage())
       window.scrollTo(0, 0)
     }
-    window.addEventListener('hashchange', updatePage)
-    return () => window.removeEventListener('hashchange', updatePage)
+    window.addEventListener('hashchange', handleNavigation)
+    return () => window.removeEventListener('hashchange', handleNavigation)
   }, [])
 
   return (
-    <Layout page={page} navigation={navigation}>
-      {page === 'home' && <HomePage />}
-      {page === 'work' && <WorkPage />}
-      {page === 'about' && <AboutPage />}
-    </Layout>
+    <div className="site">
+      <Header page={page} />
+      <div className="workspace">
+        <Sidebar />
+        <main className="main-content">
+          <Home />
+        </main>
+      </div>
+      <Footer />
+    </div>
   )
 }
