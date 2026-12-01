@@ -1,0 +1,172 @@
+/* 첫 화면 배치: 프로필, 경력, 프로젝트, 기술과 이력 */
+:root {
+  color: #1a2530;
+  background: #f3f5f8;
+}
+
+.header {
+  position: static;
+  background: #fff;
+  border-bottom: 1px solid #e6eaf0;
+}
+
+.header-inner {
+  max-width: 1220px;
+  height: 64px;
+  padding: 0 24px;
+}
+
+.brand {
+  color: #253b55;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.workspace {
+  display: block;
+  max-width: 1220px;
+  min-height: 0;
+  padding: 34px 24px 72px;
+}
+
+.profile-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 40px;
+  padding: 32px 38px;
+  border: 1px solid #e2e8ef;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.sidebar {
+  position: static;
+  min-width: 0;
+}
+
+.profile-heading {
+  gap: 24px;
+  margin: 0;
+}
+
+.profile-avatar {
+  width: 165px;
+  height: 165px;
+  flex-basis: 165px;
+  border: 0;
+}
+
+.profile-details { min-width: 0; }
+.sidebar h1 { margin: 0 0 8px; color: #192a3d; font-size: 27px; }
+.profile-role { margin-bottom: 12px; color: #315879; font-size: 15px; word-break: keep-all; }
+.profile-contact { gap: 5px; font-size: 14px; }
+.profile-contact a { color: #526b80; }
+.sidebar-line { display: none; }
+.profile-tags { margin-top: 18px; }
+.profile-tags li { border: 0; border-radius: 6px; background: #eef3f8; color: #48637b; font-size: 13px; }
+
+.profile-summary {
+  padding: 12px 0 12px 36px;
+  border-left: 2px solid #dae5ef;
+}
+.profile-summary p {
+  max-width: 27em;
+  margin: 0;
+  color: #40576c;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.85;
+  word-break: keep-all;
+}
+
+.main-content { padding: 0; border: 0; background: transparent; box-shadow: none; }
+.home-section { padding: 58px 0 0; border: 0; }
+.home-section-heading { margin-bottom: 20px; }
+.home-section-heading h3 { color: #1b2c3e; font-size: 25px; letter-spacing: -0.035em; }
+
+/* 경력은 회사 정보와 주요 업무를 나누어 빠르게 읽을 수 있게 배치합니다. */
+.career-card {
+  padding: 30px 34px;
+  border: 1px solid #dce6ee;
+  border-radius: 12px;
+  background: #eaf1f7;
+}
+.career-card-heading { display: grid; grid-template-columns: minmax(210px, 0.85fr) minmax(0, 1.4fr); column-gap: 34px; }
+.career-title-row { display: block; }
+.career-company-group { margin-bottom: 10px; }
+.career-card-heading h4 { color: #1b3045; font-size: 24px; }
+.career-period-badge { margin-top: 8px; border: 0; background: #fff; color: #365c7c; font-size: 13px; }
+.career-link { background: #dbe8f2; color: #315b7d; font-size: 12px; }
+.career-role { grid-column: 1; margin-top: 8px; color: #49647a; font-size: 14px; }
+.career-overview { grid-column: 1; margin-top: 10px; color: #465e71; font-size: 14px; }
+.career-highlights-box { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; padding: 0 0 0 28px; border: 0; border-left: 1px solid #cadbe9; border-radius: 0; background: transparent; }
+.career-highlights-header { align-items: center; }
+.career-highlights-label { color: #263f55; font-size: 15px; }
+.career-toggle-btn { background: #fff; border-color: #cadbe9; color: #315b7d; font-size: 13px; }
+.career-highlights { margin-top: 12px; padding: 0; border: 0; gap: 8px; }
+.career-highlights li { color: #344f64; font-size: 14px; line-height: 1.65; }
+.career-highlights li::before { background: #507b9d; }
+
+/* 프로젝트의 실제 화면을 표지로 사용합니다. */
+.project-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row; gap: 18px; padding: 0; overflow: visible; }
+.project-card { display: flex; justify-content: flex-start; gap: 0; min-height: 0; padding: 0; overflow: hidden; border: 1px solid #dfe6ed; border-radius: 12px; background: #fff; }
+.project-card:hover { border-color: #a9bfd0; background: #fff; box-shadow: 0 10px 24px rgba(36, 61, 82, .1); }
+.project-cover { width: 100%; height: 154px; overflow: hidden; border-bottom: 1px solid #e5eaf0; background: #e9eef3; }
+.project-cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.project-card-body { padding: 20px 20px 0; }
+.project-card-top { align-items: flex-start; }
+.project-type { padding: 4px 8px; border-radius: 5px; background: #edf3f8; color: #365c7c; font-size: 12px; }
+.project-open-hint { color: #456d8c; font-size: 12px; }
+.project-card h4 { margin-top: 14px; color: #1f3041; font-size: 17px; line-height: 1.45; word-break: keep-all; }
+.project-card p { margin-top: 10px; color: #526473; font-size: 14px; line-height: 1.7; word-break: keep-all; }
+.project-stack-tags { width: auto; margin: auto 20px 20px; padding: 16px 0 0; border-color: #e8edf2; }
+.project-stack-tags li { border: 0; border-radius: 4px; background: #f0f3f6; color: #4b6275; font-size: 12px; }
+
+/* 기술은 그룹별 카드, 이력은 날짜가 보이는 목록으로 구분합니다. */
+.skill-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0; border: 0; background: transparent; }
+.skill-row { display: block; min-width: 0; padding: 20px; border: 1px solid #e1e7ed; border-radius: 10px; background: #fff; }
+.skill-row:last-child { border-bottom: 1px solid #e1e7ed; }
+.skill-row-label { margin-bottom: 14px; color: #2b4861; font-size: 14px; }
+.skill-badge, .skill-badge.is-primary { padding: 4px 0; border: 0; background: transparent; color: #40586b; font-size: 14px; }
+.skill-badge.is-primary { color: #26587d; }
+.skill-badges { column-gap: 14px; row-gap: 2px; }
+.background-list { padding: 4px 26px; border: 1px solid #e1e7ed; border-radius: 10px; background: #fff; }
+.background-list::before, .background-item::before { display: none; }
+.background-item { padding: 18px 0; border: 0; border-bottom: 1px solid #ebeff3; border-radius: 0; background: transparent; }
+.background-item:last-child { border-bottom: 0; }
+.item-label, .item-label[data-kind='경력'], .item-label[data-kind='교육'] { border-radius: 5px; background: #edf3f8; color: #42647e; font-size: 12px; }
+.background-item h4 { color: #263b4e; font-size: 15px; }
+.background-item p { color: #607484; font-size: 14px; }
+.item-period { color: #617587; font-size: 13px; }
+.footer { max-width: 1172px; border-color: #dfe6ed; }
+
+@media (max-width: 900px) {
+  .profile-intro { grid-template-columns: 1fr; gap: 22px; }
+  .profile-summary { padding: 18px 0 0; border-left: 0; border-top: 1px solid #e4ebf1; }
+  .profile-summary p { max-width: none; }
+  .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skill-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .header-inner { height: 60px; padding: 0 20px; flex-direction: row; align-items: center; }
+  .workspace { padding: 20px 16px 48px; }
+  .profile-intro { padding: 22px; }
+  .profile-heading { align-items: center; gap: 16px; }
+  .profile-avatar { width: 110px; height: 110px; flex-basis: 110px; }
+  .sidebar h1 { font-size: 23px; }
+  .profile-role { font-size: 13px; }
+  .profile-contact { font-size: 12px; }
+  .profile-summary p { font-size: 16px; }
+  .home-section { padding-top: 42px; }
+  .home-section-heading h3 { font-size: 22px; }
+  .career-card { padding: 23px; }
+  .career-card-heading { display: block; }
+  .career-highlights-box { margin-top: 20px; padding: 18px 0 0; border-left: 0; border-top: 1px solid #cadbe9; }
+  .project-list, .skill-board { grid-template-columns: 1fr; }
+  .project-cover { height: 180px; }
+  .background-list { padding: 0 18px; }
+  .background-item { grid-template-columns: auto minmax(0, 1fr); }
+  .item-period { grid-column: 2; }
+}

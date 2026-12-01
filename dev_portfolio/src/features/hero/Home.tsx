@@ -1,10 +1,10 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 import { homeContent, type ProjectScreenshot } from '../../data/homeContent'
+import mauiSignupCover from '../../assets/maui-signup-ui.png'
 import './home.css'
 
 export default function Home() {
   const { careers, projects, history } = homeContent
-  const projectListRef = useRef<HTMLDivElement>(null)
   const [selectedCareerId, setSelectedCareerId] = useState<string | null>(null)
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
     null,
@@ -54,22 +54,8 @@ export default function Home() {
     ...history,
   ]
 
-  const scrollProjects = (direction: 'prev' | 'next') => {
-    const container = projectListRef.current
-    if (!container) return
-    const offset = Math.max(container.clientWidth * 0.75, 280)
-    container.scrollBy({
-      left: direction === 'next' ? offset : -offset,
-      behavior: 'smooth',
-    })
-  }
-
   return (
     <div className="home">
-      <header className="home-heading">
-        <p>{homeContent.summary}</p>
-      </header>
-
       <section
         id="career-section"
         className="home-section"
@@ -157,29 +143,8 @@ export default function Home() {
           <div>
             <h3 id="projects-heading">프로젝트</h3>
           </div>
-          {projects.length > 2 && (
-            <div className="project-scroll-controls">
-              <span className="project-count">총 {projects.length}건</span>
-              <button
-                type="button"
-                className="project-scroll-btn"
-                aria-label="이전 프로젝트 보기"
-                onClick={() => scrollProjects('prev')}
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                className="project-scroll-btn"
-                aria-label="다음 프로젝트 보기"
-                onClick={() => scrollProjects('next')}
-              >
-                ›
-              </button>
-            </div>
-          )}
         </div>
-        <div className="project-list" ref={projectListRef}>
+        <div className="project-list">
           {projects.map((item) => (
             <button
               type="button"
@@ -188,6 +153,15 @@ export default function Home() {
               aria-haspopup="dialog"
               onClick={() => setSelectedProjectId(item.id)}
             >
+              {item.screenshots?.[0] && (
+                <div className="project-cover">
+                  <img
+                    src={item.id === 'maui-webapi-portfolio' ? mauiSignupCover : item.screenshots[0].src}
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+              )}
               <div className="project-card-body">
                 <div className="project-card-top">
                   <span className="project-type">{item.type}</span>
