@@ -1,10 +1,12 @@
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { homeContent, type ProjectScreenshot } from '../../data/homeContent'
 import mauiSignupCover from '../../assets/maui-signup-ui.png'
 import './home.css'
 
 export default function Home() {
   const { careers, projects, history } = homeContent
+  const projectListRef = useRef<HTMLDivElement>(null)
+  const dragRef = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false })
   const [selectedCareerId, setSelectedCareerId] = useState<string | null>(null)
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
     null,
@@ -69,7 +71,10 @@ export default function Home() {
 
         <div className="career-list">
           {careers.map((career) => {
-            const hasDetails = career.experience.length > 0
+            const hasDetails =
+              career.experience.length > 0 ||
+              career.highlights.length > 0 ||
+              career.tools.length > 0
 
             return (
               <article className="career-card" key={career.id}>
@@ -77,56 +82,39 @@ export default function Home() {
                   <div className="career-title-row">
                     <div className="career-company-group">
                       <h4>{career.company}</h4>
-                      {career.companyUrl && (
-                        <a
-                          className="career-link"
-                          href={career.companyUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          솔루션 소개 ↗
-                        </a>
-                      )}
+                      <span className="career-period-badge">
+                        {career.period} · {career.duration}
+                      </span>
                     </div>
-                    <span className="career-period-badge">
-                      {career.period} · {career.duration}
-                    </span>
+                    {(career.companyUrl || hasDetails) && (
+                      <div className="career-card-actions">
+                        {career.companyUrl && (
+                          <a
+                            className="career-link"
+                            href={career.companyUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            솔루션 소개 ↗
+                          </a>
+                        )}
+                        {hasDetails && (
+                          <button
+                            type="button"
+                            className="career-toggle-btn career-card-detail"
+                            aria-haspopup="dialog"
+                            onClick={() => setSelectedCareerId(career.id)}
+                          >
+                            경력 자세히 보기 ↗
+                          </button>
+                        )}
+                      </div>
+                    )}
                   </div>
                   <p className="career-role">
                     {career.role} · 근무지역 {career.location}
                   </p>
                   <p className="career-overview">{career.overview}</p>
-
-                  {(career.highlights.length > 0 || hasDetails) && (
-                    <div className="career-highlights-box">
-                      <div className="career-highlights-header">
-                        <span className="career-highlights-label">
-                          주요 담당 업무
-                        </span>
-                        {hasDetails && (
-                          <button
-                            type="button"
-                            className="career-toggle-btn"
-                            aria-haspopup="dialog"
-                            onClick={() => setSelectedCareerId(career.id)}
-                          >
-                            자세히 보기 ({career.experience.length})
-                          </button>
-                        )}
-                      </div>
-
-                      {career.highlights.length > 0 && (
-                        <ul
-                          className="career-highlights"
-                          aria-label="주요 담당 업무"
-                        >
-                          {career.highlights.map((item) => (
-                            <li key={item}>{item}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  )}
                 </header>
               </article>
             )
@@ -143,8 +131,39 @@ export default function Home() {
           <div>
             <h3 id="projects-heading">프로젝트</h3>
           </div>
+          <div className="project-scroll-controls">
+            <button type="button" className="project-scroll-btn" aria-label="이전 프로젝트" onClick={() => projectListRef.current?.scrollBy({ left: -(projectListRef.current.querySelector<HTMLElement>('.project-card')?.offsetWidth ?? 400) - 18, behavior: 'smooth' })}>‹</button>
+            <button type="button" className="project-scroll-btn" aria-label="다음 프로젝트" onClick={() => projectListRef.current?.scrollBy({ left: (projectListRef.current.querySelector<HTMLElement>('.project-card')?.offsetWidth ?? 400) + 18, behavior: 'smooth' })}>›</button>
+          </div>
         </div>
-        <div className="project-list">
+        <div
+          className="project-list"
+          ref={projectListRef}
+          onMouseDown={(event) => {
+            if (event.button !== 0) return
+            dragRef.current = { active: true, startX: event.clientX, scrollLeft: event.currentTarget.scrollLeft, moved: false }
+          }}
+          onMouseMove={(event) => {
+            const drag = dragRef.current
+            if (!drag.active) return
+            const distance = event.clientX - drag.startX
+            if (Math.abs(distance) > 5) drag.moved = true
+            if (drag.moved) {
+              event.preventDefault()
+              event.currentTarget.scrollLeft = drag.scrollLeft - distance
+            }
+          }}
+          onMouseUp={() => { dragRef.current.active = false }}
+          onMouseLeave={() => { dragRef.current.active = false }}
+          onClickCapture={(event) => {
+            if (dragRef.current.moved) {
+              event.preventDefault()
+              event.stopPropagation()
+              dragRef.current.moved = false
+            }
+          }}
+          onDragStart={(event) => event.preventDefault()}
+        >
           {projects.map((item) => (
             <button
               type="button"
@@ -153,15 +172,19 @@ export default function Home() {
               aria-haspopup="dialog"
               onClick={() => setSelectedProjectId(item.id)}
             >
-              {item.screenshots?.[0] && (
-                <div className="project-cover">
+              <div className={`project-cover${item.screenshots?.[0] ? '' : ' project-cover-placeholder'}`}>
+                {item.screenshots?.[0] ? (
                   <img
                     src={item.id === 'maui-webapi-portfolio' ? mauiSignupCover : item.screenshots[0].src}
                     alt=""
                     loading="lazy"
                   />
-                </div>
-              )}
+                ) : (
+                  <div className="project-cover-flow" aria-hidden="true">
+                    <span>PC</span><span>↔</span><span>API · SignalR</span><span>↔</span><span>Mobile</span>
+                  </div>
+                )}
+              </div>
               <div className="project-card-body">
                 <div className="project-card-top">
                   <span className="project-type">{item.type}</span>
@@ -284,6 +307,31 @@ export default function Home() {
 
             <div className="career-modal-body">
               <p className="career-modal-overview">{selectedCareer.overview}</p>
+              {selectedCareer.highlights.length > 0 && (
+                <section className="career-modal-highlights" aria-labelledby="career-highlights-title">
+                  <h5 id="career-highlights-title">주요 담당 업무</h5>
+                  <ul className="career-highlights">
+                    {selectedCareer.highlights.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </section>
+              )}
+              {selectedCareer.tools.length > 0 && (
+                <section className="career-tools" aria-labelledby="career-tools-title">
+                  <h5 id="career-tools-title">사용 기술 · 도구</h5>
+                  <dl>
+                    {selectedCareer.tools.map((group) => (
+                      <div className="career-tool-row" key={group.label}>
+                        <dt>{group.label}</dt>
+                        <dd>
+                          {group.items.map((tool) => (
+                            <span key={tool}>{tool}</span>
+                          ))}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              )}
               <div className="experience-list">
                 {selectedCareer.experience.map((item, index) => (
                   <article className="experience-item" key={item.title}>

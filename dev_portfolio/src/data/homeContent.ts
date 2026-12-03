@@ -84,6 +84,7 @@ export type CareerItem = {
   location: string
   overview: string
   highlights: string[]
+  tools: { label: string; items: string[] }[]
   experience: CareerExperienceItem[]
 }
 
@@ -101,11 +102,19 @@ export const homeContent = {
       duration: '3년 10개월',
       location: '인천',
       overview:
-        '온라인 쇼핑몰 주문·배송 통합 관리 Windows 응용 프로그램 개발·유지보수 및 CS 업무.',
+        '온라인 쇼핑몰의 주문·배송을 통합 관리하는 Windows 응용 프로그램의 신규 기능 개발, 유지보수 및 CS 업무 보조를 담당합니다.',
+      tools: [
+        { label: '언어 · 웹', items: ['C#', 'HTML', 'CSS', 'JavaScript'] },
+        { label: '앱 · 서버', items: ['WinForms', 'WebView2', '.NET MAUI', 'ASP.NET API', 'SignalR'] },
+        { label: '데이터베이스', items: ['MySQL', 'SQLite'] },
+        { label: '개발 · 분석', items: ['Visual Studio', 'Fiddler', 'Postman', 'SVN'] },
+        { label: 'AI 도구', items: ['Codex', 'GitHub Copilot', 'Antigravity'] },
+      ],
       highlights: [
         'C#·.NET Framework WinForms 주문·배송 솔루션 개발 및 유지보수',
         'HTTP 패킷 분석 기반 로그인 자동화로 연동 문의 90% 이상 감소',
         'WebView2 전환 및 HTML·JS 웹 UI 개편, 알림톡·배송대행지 자동화 구축',
+        '샵마인 PC 프로그램과 모바일 클라이언트 간 실시간 연동 기능 개발 진행 중',
       ],
       experience: [
         {
@@ -152,10 +161,71 @@ export const homeContent = {
           ],
           tags: ['C#', 'REST API', 'Windows Server'],
         },
+        {
+          title: '샵마인 PC · 모바일 연동 기능 개발 (2026.12.01 ~ 진행 중)',
+          details: [
+            '고객 PC의 샵마인 프로그램과 .NET MAUI 모바일 클라이언트를 ASP.NET API 및 SignalR로 연동하고, PC에서 모바일로 데이터를 전달하고 모바일에서 PC로 요청을 전달하는 양방향 통신을 확인했습니다.',
+            'API에서 MySQL의 연계 정보를 확인해 모바일 요청을 해당 PC로 전달하고, 처리 결과와 PC에서 발생한 알림을 모바일로 전달하도록 구현했습니다.',
+            '모바일 클라이언트 개발을 진행하고 있으며, API는 추후 Windows Server의 IIS에 배포할 예정입니다.',
+          ],
+          tags: ['.NET MAUI', 'ASP.NET API', 'SignalR', 'MySQL'],
+        },
       ],
     },
   ] satisfies CareerItem[],
   projects: [
+    {
+      id: 'shopmine-pc-mobile',
+      title: '샵마인 PC · 모바일 연동 기능 개발',
+      type: '회사 프로젝트 · 2026.12.01 ~ 진행 중',
+      detail:
+        '고객 PC의 샵마인 프로그램과 모바일 클라이언트를 ASP.NET API와 SignalR로 연결하는 기능을 개발하고 있습니다.',
+      stack: '.NET MAUI · ASP.NET API · SignalR · MySQL',
+      techStack: [
+        {
+          category: '모바일',
+          tech: '.NET MAUI',
+          description: '샵마인 PC 프로그램과 연동되는 모바일 클라이언트를 개발하고 있습니다.',
+        },
+        {
+          category: '서버 · 실시간 통신',
+          tech: 'ASP.NET API · SignalR',
+          description: 'PC와 모바일 사이의 요청, 처리 결과 및 알림을 전달합니다.',
+        },
+        {
+          category: '데이터베이스 · 배포',
+          tech: 'MySQL · Windows Server · IIS',
+          description: 'MySQL의 연계 정보를 확인하며, API는 추후 Windows Server의 IIS에 배포할 예정입니다.',
+        },
+      ],
+      architecture: {
+        steps: [
+          { layer: '샵마인 PC', role: '작업 처리 · 데이터 및 알림 전달' },
+          { layer: 'ASP.NET API', role: '연계 정보 확인 · 요청 처리' },
+          { layer: 'SignalR', role: 'PC · 모바일 간 메시지 전달' },
+          { layer: '모바일', role: '작업 요청 · 결과 및 알림 수신' },
+        ],
+        description:
+          'PC에서 발생한 데이터와 알림은 ASP.NET API와 SignalR을 거쳐 모바일로 전달합니다. 모바일의 작업 요청은 API에서 MySQL 연계 정보를 확인한 후 SignalR로 해당 PC에 전달하며, PC의 처리 결과를 모바일로 반환합니다.',
+      },
+      features: [
+        {
+          status: '동작 확인',
+          title: 'PC · 모바일 양방향 연동',
+          summary: 'PC에서 모바일로 데이터를 전달하고 모바일에서 PC로 요청을 전달하는 양방향 통신을 확인했습니다.',
+          details: [
+            '모바일 작업 요청을 연계된 PC로 전달하고 PC의 작업 처리 결과를 모바일로 반환',
+            '샵마인 PC 프로그램에서 발생한 알림을 모바일로 전달',
+          ],
+        },
+        {
+          status: '개발 진행 중',
+          title: '모바일 클라이언트 개발 및 API 배포 준비',
+          summary: '모바일 클라이언트 개발을 진행하고 있으며 API의 IIS 배포를 계획하고 있습니다.',
+          details: ['추가 기능과 구현 화면은 개발 진행에 따라 보완 예정'],
+        },
+      ],
+    },
     {
       id: 'maui-webapi-portfolio',
       title: '앱 클라이언트 & REST API 연동 프로젝트',
