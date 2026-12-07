@@ -1,3 +1,4 @@
+import renewalEhseight from '../assets/renewal-ehseight.png'
 import mailAuthConsole from '../assets/mail-auth-console-redacted.png'
 import shopmineHomeUi from '../assets/shopmine-home-ui.jpg'
 import shopmineSettlementUi from '../assets/shopmine-settlement-ui.png'
@@ -61,6 +62,7 @@ export type SkillGroup = {
 export type ProjectItem = {
   id: string
   title: string
+  url?: string
   type: string
   detail: string
   stack: string
@@ -70,6 +72,7 @@ export type ProjectItem = {
     description: string
   }
   features: ProjectFeatureItem[]
+  renewalProjects?: { title: string; category: string; description: string; image: string; url: string; originalUrl: string }[]
   screenshotsNote?: string
   screenshots?: ProjectScreenshot[]
 }
@@ -174,6 +177,50 @@ export const homeContent = {
     },
   ] satisfies CareerItem[],
   projects: [
+    {
+      id: 'renewal-page',
+      title: 'RE:PAGE · 페이지 리뉴얼 프로젝트',
+      url: 'https://hyeok97.github.io/Renewal_Page_Project/',
+      type: '개인 프로젝트 · 웹 리뉴얼',
+      detail:
+        '기존 쇼핑몰 사이트와 상품 페이지를 살펴보고, 고객이 상품을 더 편하게 보고 이해할 수 있도록 화면과 구성을 새롭게 리뉴얼하는 개인 프로젝트입니다.',
+      stack: 'React · TypeScript · Vite · CSS · Noto Sans KR · GitHub Pages',
+      techStack: [
+        {
+          category: '프론트엔드',
+          tech: 'React · TypeScript',
+          description:
+            '리뉴얼 프로젝트 목록(`projects.ts`)과 개별 리뉴얼 페이지(에세잇 16종 상품·컬러·코디 데이터)를 타입으로 분리해 관리했습니다.',
+        },
+        {
+          category: '화면 구성 · 타이포',
+          tech: 'HTML · CSS · Noto Sans KR',
+          description:
+            'RE:PAGE 메인 아카이브와 파스텔 베이지 톤의 정적 매거진·사계절 화보집 UI를 구성하고 로컬 Noto Sans KR 폰트를 적용했습니다.',
+        },
+        {
+          category: 'AI 도구',
+          tech: 'Codex · Antigravity',
+          description:
+            'Codex와 Antigravity를 활용해 리뉴얼 페이지의 화면 구성과 개발 작업을 진행했습니다.',
+        },
+        {
+          category: '빌드 · 배포',
+          tech: 'Vite · GitHub Pages',
+          description:
+            '정적 JPG 화보(89장)와 로컬 폰트 에셋을 Vite로 번들링해 GitHub Pages 하위 경로에 배포했습니다.',
+        },
+      ],
+      features: [],
+      renewalProjects: [{
+        title: '에세잇 쇼핑몰 리뉴얼',
+        category: '패션 · 쇼핑몰',
+        description: '상품을 찾기 쉽도록 메뉴를 정리하고, 브랜드 분위기에 맞춰 화면을 새롭게 구성했습니다.',
+        image: renewalEhseight,
+        url: 'https://hyeok97.github.io/Renewal_Page_Project/ehseight/',
+        originalUrl: 'https://ehseight8.com/index.html',
+      }],
+    },
     {
       id: 'shopmine-pc-mobile',
       title: '샵마인 PC · 모바일 연동 기능 개발',

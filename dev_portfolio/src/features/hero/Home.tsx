@@ -181,7 +181,11 @@ export default function Home() {
                   />
                 ) : (
                   <div className="project-cover-flow" aria-hidden="true">
-                    <span>PC</span><span>↔</span><span>API · SignalR</span><span>↔</span><span>Mobile</span>
+                    {item.id === 'shopmine-pc-mobile' ? (
+                      <><span>PC</span><span>↔</span><span>API · SignalR</span><span>↔</span><span>Mobile</span></>
+                    ) : (
+                      <span>{item.title}</span>
+                    )}
                   </div>
                 )}
               </div>
@@ -392,6 +396,10 @@ export default function Home() {
                 <h4 id="project-modal-title">{selectedProject.title}</h4>
                 <p className="career-role">{selectedProject.stack}</p>
               </div>
+              <div className="project-modal-actions">
+                {selectedProject.url && (
+                  <a className="career-link" href={selectedProject.url} target="_blank" rel="noreferrer">프로젝트 사이트 ↗</a>
+                )}
               <button
                 type="button"
                 className="career-modal-close"
@@ -400,6 +408,7 @@ export default function Home() {
               >
                 ✕
               </button>
+              </div>
             </header>
 
             <div className="career-modal-body">
@@ -423,6 +432,26 @@ export default function Home() {
                   ))}
                 </div>
               </section>
+
+              {selectedProject.renewalProjects && selectedProject.renewalProjects.length > 0 && (
+                <section className="project-modal-section">
+                  <h5>리뉴얼한 프로젝트</h5>
+                  <div className="renewal-project-list">
+                    {selectedProject.renewalProjects.map((project, index) => (
+                      <article className="renewal-project-card" key={project.url}>
+                        <a className="renewal-project-image" href={project.url} target="_blank" rel="noreferrer" aria-label={project.title + ' 보기'}>
+                          <img src={project.image} alt="에세잇 쇼핑몰 리뉴얼 대표 이미지" loading="lazy" />
+                        </a>
+                        <div className="renewal-project-content">
+                          <div className="renewal-project-meta"><span>PROJECT {String(index + 1).padStart(2, '0')}</span><span>{project.category}</span></div>
+                          <div><h6>{project.title}</h6><p>{project.description}</p></div>
+                          <div className="renewal-project-links"><a href={project.originalUrl} target="_blank" rel="noreferrer">원본 사이트 보기 ↗</a><a href={project.url} target="_blank" rel="noreferrer">프로젝트 보기 ↗</a></div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               {selectedProject.architecture && (
                 <section className="project-modal-section">
@@ -455,6 +484,7 @@ export default function Home() {
                 </section>
               )}
 
+              {selectedProject.features.length > 0 && (
               <section className="project-modal-section">
                 <h5>구현 기능 및 UI</h5>
                 <div className="project-feature-list">
@@ -496,6 +526,7 @@ export default function Home() {
                   ))}
                 </div>
               </section>
+              )}
 
               {selectedProject.screenshots &&
                 selectedProject.screenshots.length > 0 && (

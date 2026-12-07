@@ -1080,3 +1080,25 @@
     text-align: left;
   }
 }
+
+.project-modal-actions { display: flex; align-items: flex-start; gap: 16px; flex-shrink: 0; }
+.project-modal-actions .career-link { margin-top: 5px; white-space: nowrap; }
+.renewal-project-card { display: grid; grid-template-columns: 1.1fr 1fr; border: 1px solid #e2e9e3; border-radius: 8px; overflow: hidden; background: #fff; }
+.renewal-project-image { display: block; min-height: 205px; background: #eee7df; }
+.renewal-project-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.renewal-project-content { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 22px; }
+.renewal-project-meta, .renewal-project-links { display: flex; justify-content: space-between; gap: 12px; font-size: 11px; }
+.renewal-project-meta { color: #8a9690; font-weight: 700; }
+.renewal-project-meta span:first-child { color: #ba5944; }
+.renewal-project-content h6 { margin: 0 0 8px; font-size: 18px; color: #222c33; }
+.renewal-project-content p { margin: 0; color: #6c7d73; font-size: 13px; line-height: 1.6; }
+.renewal-project-links { padding-top: 14px; border-top: 1px solid #e6eee7; }
+.renewal-project-links a { color: #466a59; text-decoration: none; }
+.renewal-project-links a:hover { text-decoration: underline; }
+@media (max-width: 600px) {
+  .project-modal-actions { gap: 8px; }
+  .project-modal-actions .career-link { font-size: 11px; }
+  .renewal-project-card { grid-template-columns: 1fr; }
+  .renewal-project-image { height: 180px; min-height: 0; }
+  .renewal-project-content { gap: 16px; padding: 18px; }
+}
