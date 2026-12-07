@@ -1,3 +1,4 @@
+import shopmineMobileHome from '../assets/shopmine-mobile-home.png'
 import renewalEhseight from '../assets/renewal-ehseight.png'
 import mailAuthConsole from '../assets/mail-auth-console-redacted.png'
 import shopmineHomeUi from '../assets/shopmine-home-ui.jpg'
@@ -270,6 +271,13 @@ export const homeContent = {
           title: '모바일 클라이언트 개발 및 API 배포 준비',
           summary: '모바일 클라이언트 개발을 진행하고 있으며 API의 IIS 배포를 계획하고 있습니다.',
           details: ['추가 기능과 구현 화면은 개발 진행에 따라 보완 예정'],
+        },
+      ],
+      screenshots: [
+        {
+          src: shopmineMobileHome,
+          alt: '샵마인 모바일 홈 대시보드 화면',
+          caption: '모바일 홈 — 수신 집계, PC 연동 상태와 최근 알림',
         },
       ],
     },
