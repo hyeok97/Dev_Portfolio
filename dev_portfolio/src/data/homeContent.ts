@@ -1,4 +1,9 @@
-import shopmineMobileHome from '../assets/shopmine-mobile-home.png'
+import shopmineMobileHome from '../assets/shopmine-mobile-dashboard.png'
+import shopmineMobileNotifications from '../assets/shopmine-mobile-notifications.png'
+import shopmineMobileAccount from '../assets/shopmine-mobile-account.png'
+import shopmineConnectionArchitecture from '../assets/shopmine-connection-architecture.png'
+import shopmineApiContract from '../assets/shopmine-api-contract.png'
+import shopmineConnectionLifecycle from '../assets/shopmine-connection-lifecycle.png'
 import renewalEhseight from '../assets/renewal-ehseight.png'
 import mailAuthConsole from '../assets/mail-auth-console-redacted.png'
 import shopmineHomeUi from '../assets/shopmine-home-ui.jpg'
@@ -118,7 +123,7 @@ export const homeContent = {
         'C#·.NET Framework WinForms 주문·배송 솔루션 개발 및 유지보수',
         'HTTP 패킷 분석 기반 로그인 자동화로 연동 문의 90% 이상 감소',
         'WebView2 전환 및 HTML·JS 웹 UI 개편, 알림톡·배송대행지 자동화 구축',
-        '샵마인 PC 프로그램과 모바일 클라이언트 간 실시간 연동 기능 개발 진행 중',
+        '샵마인 PC 프로그램과 모바일 클라이언트 간 실시간 연동 기능 개발 및 배포 테스트 완료',
       ],
       experience: [
         {
@@ -166,11 +171,11 @@ export const homeContent = {
           tags: ['C#', 'REST API', 'Windows Server'],
         },
         {
-          title: '샵마인 PC · 모바일 연동 기능 개발 (2026.12.01 ~ 진행 중)',
+          title: '샵마인 PC · 모바일 연동 기능 개발 (2026.12.01 ~ 2026.12.08)',
           details: [
             '고객 PC의 샵마인 프로그램과 .NET MAUI 모바일 클라이언트를 ASP.NET API 및 SignalR로 연동하고, PC에서 모바일로 데이터를 전달하고 모바일에서 PC로 요청을 전달하는 양방향 통신을 확인했습니다.',
             'API에서 MySQL의 연계 정보를 확인해 모바일 요청을 해당 PC로 전달하고, 처리 결과와 PC에서 발생한 알림을 모바일로 전달하도록 구현했습니다.',
-            '모바일 클라이언트 개발을 진행하고 있으며, API는 추후 Windows Server의 IIS에 배포할 예정입니다.',
+            'API를 IIS에 배포하고 도메인 및 HTTPS 연결을 통한 테스트를 완료했습니다. 상용화는 계획하지 않았습니다.',
           ],
           tags: ['.NET MAUI', 'ASP.NET API', 'SignalR', 'MySQL'],
         },
@@ -225,59 +230,92 @@ export const homeContent = {
     {
       id: 'shopmine-pc-mobile',
       title: '샵마인 PC · 모바일 연동 기능 개발',
-      type: '회사 프로젝트 · 2026.12.01 ~ 진행 중',
+      type: '회사 프로젝트 · 2026.12.01 ~ 2026.12.08',
       detail:
-        '고객 PC의 샵마인 프로그램과 모바일 클라이언트를 ASP.NET API와 SignalR로 연결하는 기능을 개발하고 있습니다.',
-      stack: '.NET MAUI · ASP.NET API · SignalR · MySQL',
+        '샵마인 PC 프로그램과 모바일 클라이언트를 연동해 실시간 알림 수신과 모바일 데이터 요청을 구현했습니다. IIS 배포 및 도메인·HTTPS 연결 테스트를 마쳤으며, 상용화는 계획하지 않았습니다.',
+      stack: '.NET MAUI · ASP.NET API · SignalR · MySQL · IIS',
       techStack: [
         {
           category: '모바일',
           tech: '.NET MAUI',
-          description: '샵마인 PC 프로그램과 연동되는 모바일 클라이언트를 개발하고 있습니다.',
+          description: 'PC 연결 상태, 수신 알림과 데이터 요청을 확인할 수 있는 모바일 클라이언트를 개발했습니다.',
         },
         {
           category: '서버 · 실시간 통신',
           tech: 'ASP.NET API · SignalR',
-          description: 'PC와 모바일 사이의 요청, 처리 결과 및 알림을 전달합니다.',
+          description: '인증된 PC와 모바일 사이에 요청, 처리 결과 및 알림을 실시간으로 전달합니다.',
         },
         {
-          category: '데이터베이스 · 배포',
-          tech: 'MySQL · Windows Server · IIS',
-          description: 'MySQL의 연계 정보를 확인하며, API는 추후 Windows Server의 IIS에 배포할 예정입니다.',
+          category: '연결 정보',
+          tech: 'MySQL',
+          description: 'PC 등록과 모바일 연결 정보를 저장하고 인증 및 전달 대상 확인에 활용합니다.',
+        },
+        {
+          category: '배포 · 테스트',
+          tech: 'IIS · 도메인 · HTTPS',
+          description: 'API를 IIS에 배포하고 도메인과 HTTPS를 연결해 테스트했습니다.',
         },
       ],
       architecture: {
         steps: [
-          { layer: '샵마인 PC', role: '작업 처리 · 데이터 및 알림 전달' },
-          { layer: 'ASP.NET API', role: '연계 정보 확인 · 요청 처리' },
-          { layer: 'SignalR', role: 'PC · 모바일 간 메시지 전달' },
-          { layer: '모바일', role: '작업 요청 · 결과 및 알림 수신' },
+          { layer: '모바일', role: '데이터 요청 · 알림 수신' },
+          { layer: 'ASP.NET API', role: '인증 · 요청 처리 및 전달' },
+          { layer: 'MySQL', role: 'PC · 모바일 연결 정보 관리' },
+          { layer: 'SignalR', role: '연결된 대상에 실시간 전달' },
+          { layer: '샵마인 PC', role: '요청 처리 · 결과 및 알림 전달' },
         ],
         description:
-          'PC에서 발생한 데이터와 알림은 ASP.NET API와 SignalR을 거쳐 모바일로 전달합니다. 모바일의 작업 요청은 API에서 MySQL 연계 정보를 확인한 후 SignalR로 해당 PC에 전달하며, PC의 처리 결과를 모바일로 반환합니다.',
+          '모바일 요청은 ASP.NET API가 MySQL에서 인증과 연결 정보를 확인한 후 SignalR로 해당 PC에 전달합니다. PC가 보낸 처리 결과와 알림은 API와 SignalR을 통해 해당 PC에 연결된 모바일로 전달됩니다. MySQL은 연결 정보 저장소로 사용됩니다.',
       },
       features: [
         {
           status: '동작 확인',
-          title: 'PC · 모바일 양방향 연동',
-          summary: 'PC에서 모바일로 데이터를 전달하고 모바일에서 PC로 요청을 전달하는 양방향 통신을 확인했습니다.',
+          title: '실시간 알림 및 데이터 요청',
+          summary: 'PC와 모바일 간 양방향 통신을 구현하고 실시간 알림 수신과 데이터 요청 동작을 확인했습니다.',
           details: [
-            '모바일 작업 요청을 연계된 PC로 전달하고 PC의 작업 처리 결과를 모바일로 반환',
-            '샵마인 PC 프로그램에서 발생한 알림을 모바일로 전달',
+            '모바일 데이터 요청을 연결된 PC로 전달하고 PC의 처리 결과를 모바일로 전달',
+            '샵마인 PC 프로그램에서 발생한 알림을 연결된 모바일로 실시간 전달',
+            'PC별 연결 정보를 확인해 해당 PC에 연결된 모바일에만 메시지 전달',
           ],
         },
         {
-          status: '개발 진행 중',
-          title: '모바일 클라이언트 개발 및 API 배포 준비',
-          summary: '모바일 클라이언트 개발을 진행하고 있으며 API의 IIS 배포를 계획하고 있습니다.',
-          details: ['추가 기능과 구현 화면은 개발 진행에 따라 보완 예정'],
+          status: '테스트 완료',
+          title: 'IIS 배포 및 HTTPS 연결',
+          summary: 'API를 IIS에 배포하고 도메인과 HTTPS를 연결해 테스트를 완료했습니다.',
+          details: ['기능 구현과 배포 테스트를 마쳤으며 상용화는 계획하지 않음'],
         },
       ],
+      screenshotsNote: '모바일 화면과 통신 구조 자료를 선택하면 크게 볼 수 있습니다.',
       screenshots: [
         {
           src: shopmineMobileHome,
           alt: '샵마인 모바일 홈 대시보드 화면',
           caption: '모바일 홈 — 수신 집계, PC 연동 상태와 최근 알림',
+        },
+        {
+          src: shopmineMobileNotifications,
+          alt: '샵마인 모바일 알림함 화면',
+          caption: '알림함 — PC에서 수신한 알림과 기간별 조회',
+        },
+        {
+          src: shopmineMobileAccount,
+          alt: '샵마인 모바일 내 계정 화면',
+          caption: '내 계정 — 로그인 계정 정보 및 로그아웃',
+        },
+        {
+          src: shopmineConnectionArchitecture,
+          alt: 'PC와 모바일을 연결하는 서버 및 데이터베이스 구조도',
+          caption: '통신 구조 — PC별 연결과 SignalR 전달 범위',
+        },
+        {
+          src: shopmineApiContract,
+          alt: '모바일과 PC 간 API 요청 및 응답 전달 계약',
+          caption: 'API 전달 계약 — 모바일과 PC의 요청 및 응답',
+        },
+        {
+          src: shopmineConnectionLifecycle,
+          alt: '연결 정보 저장과 인증 및 연결 유지와 종료 구조',
+          caption: '연결 관리 — 저장, 인증, 유지 및 종료',
         },
       ],
     },

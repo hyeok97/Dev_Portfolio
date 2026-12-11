@@ -531,13 +531,13 @@ export default function Home() {
               {selectedProject.screenshots &&
                 selectedProject.screenshots.length > 0 && (
                   <section className="project-modal-section">
-                    <h5>구현 화면 ({selectedProject.screenshots.length})</h5>
+                    <h5>{selectedProject.id === 'shopmine-pc-mobile' ? '구현 화면 및 설계 자료' : '구현 화면'} ({selectedProject.screenshots.length})</h5>
                     {selectedProject.screenshotsNote && (
                       <p className="project-screenshot-note">
                         {selectedProject.screenshotsNote}
                       </p>
                     )}
-                    <div className="project-screenshot-list">
+                    <div className={`project-screenshot-list${selectedProject.id === 'shopmine-pc-mobile' ? ' shopmine-screenshot-list' : ''}`}>
                       {selectedProject.screenshots.map((shot) => (
                         <button
                           type="button"

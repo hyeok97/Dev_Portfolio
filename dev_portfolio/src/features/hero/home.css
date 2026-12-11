@@ -1102,3 +1102,17 @@
   .renewal-project-image { height: 180px; min-height: 0; }
   .renewal-project-content { gap: 16px; padding: 18px; }
 }
+
+/* 모바일 화면과 설계도의 원본 비율을 유지합니다. */
+.shopmine-screenshot-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.shopmine-screenshot-list .project-screenshot-card img {
+  aspect-ratio: 4 / 7;
+  object-fit: contain;
+  object-position: center;
+  background: #f1f4f9;
+}
+.shopmine-screenshot-list .project-screenshot-card:nth-child(n + 4) { grid-column: 1 / -1; }
+.shopmine-screenshot-list .project-screenshot-card:nth-child(n + 4) img { aspect-ratio: auto; background: #fff; }
+@media (max-width: 600px) {
+  .shopmine-screenshot-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
