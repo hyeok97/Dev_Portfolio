@@ -5,6 +5,7 @@ import shopmineConnectionArchitecture from '../assets/shopmine-connection-archit
 import shopmineApiContract from '../assets/shopmine-api-contract.png'
 import shopmineConnectionLifecycle from '../assets/shopmine-connection-lifecycle.png'
 import renewalEhseight from '../assets/renewal-ehseight.png'
+import renewalCamping from '../assets/renewal-camping.jpg'
 import mailAuthConsole from '../assets/mail-auth-console-redacted.png'
 import shopmineHomeUi from '../assets/shopmine-home-ui.jpg'
 import shopmineSettlementUi from '../assets/shopmine-settlement-ui.png'
@@ -78,7 +79,7 @@ export type ProjectItem = {
     description: string
   }
   features: ProjectFeatureItem[]
-  renewalProjects?: { title: string; category: string; description: string; image: string; url: string; originalUrl: string }[]
+  renewalProjects?: { title: string; category: string; description: string; image: string; url: string; originalUrl: string; originalLabel?: string }[]
   screenshotsNote?: string
   screenshots?: ProjectScreenshot[]
 }
@@ -214,7 +215,7 @@ export const homeContent = {
           category: '빌드 · 배포',
           tech: 'Vite · GitHub Pages',
           description:
-            '정적 JPG 화보(89장)와 로컬 폰트 에셋을 Vite로 번들링해 GitHub Pages 하위 경로에 배포했습니다.',
+            '이미지와 로컬 폰트 에셋을 Vite로 번들링해 GitHub Pages 하위 경로에 배포했습니다.',
         },
       ],
       features: [],
@@ -225,6 +226,14 @@ export const homeContent = {
         image: renewalEhseight,
         url: 'https://hyeok97.github.io/Renewal_Page_Project/ehseight/',
         originalUrl: 'https://ehseight8.com/index.html',
+      }, {
+        title: '캠핑 제품 상세페이지 제작',
+        category: '캠핑 · 상세페이지',
+        description: '캠핑 제품을 소개하고 타프와 스크린 조합을 비교할 수 있도록 상세페이지를 새롭게 제작했습니다.',
+        image: renewalCamping,
+        url: 'https://hyeok97.github.io/Renewal_Page_Project/camping/',
+        originalUrl: '',
+        originalLabel: '',
       }],
     },
     {

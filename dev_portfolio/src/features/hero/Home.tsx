@@ -455,17 +455,17 @@ export default function Home() {
 
               {selectedProject.renewalProjects && selectedProject.renewalProjects.length > 0 && (
                 <section className="project-modal-section">
-                  <h5>리뉴얼한 프로젝트</h5>
+                  <h5>새롭게 구성하거나 리뉴얼한 프로젝트</h5>
                   <div className="renewal-project-list">
                     {selectedProject.renewalProjects.map((project, index) => (
                       <article className="renewal-project-card" key={project.url}>
                         <a className="renewal-project-image" href={project.url} target="_blank" rel="noreferrer" aria-label={project.title + ' 보기'}>
-                          <img src={project.image} alt="에세잇 쇼핑몰 리뉴얼 대표 이미지" loading="lazy" />
+                          <img src={project.image} alt={`${project.title} 대표 이미지`} loading="lazy" />
                         </a>
                         <div className="renewal-project-content">
                           <div className="renewal-project-meta"><span>PROJECT {String(index + 1).padStart(2, '0')}</span><span>{project.category}</span></div>
                           <div><h6>{project.title}</h6><p>{project.description}</p></div>
-                          <div className="renewal-project-links"><a href={project.originalUrl} target="_blank" rel="noreferrer">원본 사이트 보기 ↗</a><a href={project.url} target="_blank" rel="noreferrer">프로젝트 보기 ↗</a></div>
+                          <div className="renewal-project-links"><a href={project.originalUrl} target="_blank" rel="noreferrer">{project.originalLabel ?? '원본 사이트 보기'}</a><a href={project.url} target="_blank" rel="noreferrer">프로젝트 보기 ↗</a></div>
                         </div>
                       </article>
                     ))}
