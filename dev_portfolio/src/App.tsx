@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import Robot from './layout/Robot'
 import Header from './layout/Header'
 import Footer from './layout/Footer'
 import Sidebar from './layout/Sidebar'
@@ -7,26 +7,10 @@ import { homeContent } from './data/homeContent'
 import './index.css'
 import './layout/portfolio-layout.css'
 
-function currentPage() {
-  const page = window.location.hash.replace(/^#\/?/, '')
-  return page === 'about' ? 'home' : page || 'home'
-}
-
 export default function App() {
-  const [page, setPage] = useState(currentPage)
-
-  useEffect(() => {
-    function handleNavigation() {
-      setPage(currentPage())
-      window.scrollTo(0, 0)
-    }
-    window.addEventListener('hashchange', handleNavigation)
-    return () => window.removeEventListener('hashchange', handleNavigation)
-  }, [])
-
   return (
-    <div className="site">
-      <Header page={page} />
+    <div className="site" id="/home">
+      <Header />
       <div className="workspace">
         <div className="profile-intro">
           <Sidebar />
@@ -39,6 +23,7 @@ export default function App() {
         </main>
       </div>
       <Footer />
+      <Robot />
     </div>
   )
 }

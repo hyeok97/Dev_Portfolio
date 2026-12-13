@@ -56,6 +56,16 @@ export default function Home() {
     ...history,
   ]
 
+  function scrollProjects(direction: -1 | 1) {
+    const list = projectListRef.current
+    if (!list) return
+    const [first, second] = list.querySelectorAll('.project-card')
+    if (!first || !second) return
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    list.scrollBy({ left: direction * step, behavior: reduceMotion ? 'auto' : 'smooth' })
+  }
+
   return (
     <div className="home">
       <section
@@ -116,6 +126,16 @@ export default function Home() {
                   </p>
                   <p className="career-overview">{career.overview}</p>
                 </header>
+                {career.highlights.length > 0 && (
+                  <div className="career-card-highlights">
+                    <h5>주요 담당 업무</h5>
+                    <ul>
+                      {career.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </article>
             )
           })}
@@ -132,8 +152,8 @@ export default function Home() {
             <h3 id="projects-heading">프로젝트</h3>
           </div>
           <div className="project-scroll-controls">
-            <button type="button" className="project-scroll-btn" aria-label="이전 프로젝트" onClick={() => projectListRef.current?.scrollBy({ left: -(projectListRef.current.querySelector<HTMLElement>('.project-card')?.offsetWidth ?? 400) - 18, behavior: 'smooth' })}>‹</button>
-            <button type="button" className="project-scroll-btn" aria-label="다음 프로젝트" onClick={() => projectListRef.current?.scrollBy({ left: (projectListRef.current.querySelector<HTMLElement>('.project-card')?.offsetWidth ?? 400) + 18, behavior: 'smooth' })}>›</button>
+            <button type="button" className="project-scroll-btn" aria-label="이전 프로젝트" onClick={() => scrollProjects(-1)}>‹</button>
+            <button type="button" className="project-scroll-btn" aria-label="다음 프로젝트" onClick={() => scrollProjects(1)}>›</button>
           </div>
         </div>
         <div
@@ -156,11 +176,9 @@ export default function Home() {
           onMouseUp={() => { dragRef.current.active = false }}
           onMouseLeave={() => { dragRef.current.active = false }}
           onClickCapture={(event) => {
-            if (dragRef.current.moved) {
-              event.preventDefault()
-              event.stopPropagation()
-              dragRef.current.moved = false
-            }
+            if (!dragRef.current.moved || event.detail === 0) return
+            event.stopPropagation()
+            dragRef.current.moved = false
           }}
           onDragStart={(event) => event.preventDefault()}
         >
@@ -172,8 +190,10 @@ export default function Home() {
               aria-haspopup="dialog"
               onClick={() => setSelectedProjectId(item.id)}
             >
-              <div className={`project-cover${item.screenshots?.[0] ? '' : ' project-cover-placeholder'}`}>
-                {item.screenshots?.[0] ? (
+              <div className="project-cover" data-project={item.id}>
+                {item.renewalProjects?.[0] ? (
+                  <img src={item.renewalProjects[0].image} alt="" loading="lazy" />
+                ) : item.screenshots?.[0] ? (
                   <img
                     src={item.id === 'maui-webapi-portfolio' ? mauiSignupCover : item.screenshots[0].src}
                     alt=""
@@ -190,18 +210,18 @@ export default function Home() {
                 )}
               </div>
               <div className="project-card-body">
-                <div className="project-card-top">
-                  <span className="project-type">{item.type}</span>
-                  <span className="project-open-hint">자세히 보기 ↗</span>
-                </div>
+                <span className="project-type">{item.type}</span>
                 <h4>{item.title}</h4>
                 <p>{item.detail}</p>
               </div>
-              <ul className="project-stack-tags" aria-label="사용 기술">
-                {item.stack.split('·').map((tech) => (
-                  <li key={tech.trim()}>{tech.trim()}</li>
-                ))}
-              </ul>
+              <div className="project-card-footer">
+                <ul className="project-stack-tags" aria-label="사용 기술">
+                  {item.stack.split('·').map((tech) => (
+                    <li key={tech.trim()}>{tech.trim()}</li>
+                  ))}
+                </ul>
+                <span className="project-open-hint">자세히 보기 ↗</span>
+              </div>
             </button>
           ))}
         </div>

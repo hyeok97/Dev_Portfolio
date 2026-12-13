@@ -409,75 +409,9 @@
 }
 
 /* 프로젝트 */
-.project-scroll-controls {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.project-count {
-  margin-right: 4px;
-  color: #527b60;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.project-scroll-btn {
-  width: 28px;
-  height: 28px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #d5e3d8;
-  border-radius: 6px;
-  background: #ffffff;
-  color: #377653;
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease;
-}
-.project-scroll-btn:hover {
-  background: #ebf3ed;
-  border-color: #b5ceb9;
-}
-.project-scroll-btn:focus-visible {
-  outline: 2px solid #3b7563;
-  outline-offset: 2px;
-}
-
-.project-list {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(320px, calc((100% - 20px) / 2));
-  gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: 4px 2px 14px;
-  scrollbar-width: thin;
-  scrollbar-color: #c5d8c8 #f1f5f2;
-}
-.project-list::-webkit-scrollbar {
-  height: 8px;
-}
-.project-list::-webkit-scrollbar-track {
-  background: #f1f5f2;
-  border-radius: 999px;
-}
-.project-list::-webkit-scrollbar-thumb {
-  background: #c5d8c8;
-  border-radius: 999px;
-}
-.project-list::-webkit-scrollbar-thumb:hover {
-  background: #9fbca4;
-}
-
 .project-card {
   width: 100%;
   min-height: 224px;
-  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -504,13 +438,6 @@
 .project-card:focus-visible {
   outline: 2px solid #3b7563;
   outline-offset: 2px;
-}
-
-.project-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
 }
 
 .project-open-hint {
@@ -928,15 +855,6 @@
   color: #245744;
   font-weight: 700;
 }
-.skill-badge:hover {
-  background: #ebf3ed;
-  border-color: #b5ceb9;
-  transform: translateY(-1px);
-}
-.skill-badge.is-primary:hover {
-  background: #dcece1;
-  border-color: #9ec4a8;
-}
 
 /* 이력 */
 .background-list {
@@ -1036,9 +954,6 @@
 }
 
 @media (max-width: 720px) {
-  .project-list {
-    grid-auto-columns: minmax(260px, 86%);
-  }
   .skill-row {
     grid-template-columns: 1fr;
     align-items: start;

@@ -1,113 +1,88 @@
-/* 첫 화면 배치: 프로필, 경력, 프로젝트, 기술과 이력 */
-:root {
-  color: #1a2530;
-  background: #f3f5f8;
+﻿:root {
+  --blue: #305ee5;
+  --ink: #182744;
+  --line: #dfe6f1;
+  color: var(--ink);
+  background: #f4f7fc;
 }
-
-.header {
-  position: static;
-  background: #fff;
-  border-bottom: 1px solid #e6eaf0;
-}
-
-.header-inner {
-  max-width: 1220px;
-  height: 64px;
-  padding: 0 24px;
-}
-
-.brand {
-  color: #253b55;
-  font-size: 15px;
-  letter-spacing: 0;
-}
-
+.header { border-bottom: 1px solid var(--line); }
+.header-inner, .workspace, .footer { max-width: 1272px; padding-inline: 36px; }
+.header-inner { height: 72px; flex-direction: row; align-items: center; padding-block: 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 19px; letter-spacing: -.05em; color: var(--ink); }
+.brand svg { color: var(--blue); }
+nav a { color: #435370; padding: 0; }
+nav a:hover, .profile-contact a:hover { color: var(--blue); border-color: currentColor; }
 .workspace {
-  display: block;
-  max-width: 1220px;
-  min-height: 0;
-  padding: 34px 24px 72px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  padding-block: 38px 72px;
 }
-
+.profile-intro, .career-card, .project-card {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 6px 22px #19397208;
+}
 .profile-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
   align-items: center;
   gap: 40px;
   padding: 32px 38px;
-  border: 1px solid #e2e8ef;
-  border-radius: 14px;
-  background: #fff;
+  text-align: left;
 }
-
-.sidebar {
-  position: static;
-  min-width: 0;
-}
-
-.profile-heading {
-  gap: 24px;
-  margin: 0;
-}
-
-.profile-avatar {
-  width: 165px;
-  height: 165px;
-  flex-basis: 165px;
-  border: 0;
-}
-
-.profile-details { min-width: 0; }
-.sidebar h1 { margin: 0 0 8px; color: #192a3d; font-size: 27px; }
-.profile-role { margin-bottom: 12px; color: #315879; font-size: 15px; word-break: keep-all; }
-.profile-contact { gap: 5px; font-size: 14px; }
-.profile-contact a { color: #526b80; }
+.sidebar { position: static; }
+.profile-heading { flex-direction: row; gap: 24px; margin: 0; }
+.profile-avatar { width: 152px; height: 152px; flex: none; border: 5px solid white; }
+.sidebar h1 { font-size: 30px; margin-bottom: 6px; }
+.profile-role { font-size: 15px; color: var(--blue); margin-bottom: 14px; }
+.profile-contact { font-size: 14px; gap: 6px; color: #65738a; }
+.profile-contact a { color: #40536e; }
 .sidebar-line { display: none; }
-.profile-tags { margin-top: 18px; }
-.profile-tags li { border: 0; border-radius: 6px; background: #eef3f8; color: #48637b; font-size: 13px; }
-
-.profile-summary {
-  padding: 12px 0 12px 36px;
-  border-left: 2px solid #dae5ef;
-}
-.profile-summary p {
-  max-width: 27em;
-  margin: 0;
-  color: #40576c;
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1.85;
-  word-break: keep-all;
-}
-
+.profile-tags { justify-content: flex-start; margin-top: 18px; gap: 6px; }
+.profile-tags li { padding: 6px 8px; border: none; background: #f1f4fa; color: #4b5e79; border-radius: 6px; }
+.profile-summary { padding: 12px 0 12px 32px; border-left: 2px solid var(--line); }
+.profile-summary p { margin: 0; color: #4f5e75; font-size: 15px; text-align: left; word-break: keep-all; letter-spacing: -.02em; }
 .main-content { padding: 0; border: 0; background: transparent; box-shadow: none; }
-.home-section { padding: 58px 0 0; border: 0; }
-.home-section-heading { margin-bottom: 20px; }
-.home-section-heading h3 { color: #1b2c3e; font-size: 25px; letter-spacing: -0.035em; }
-
-/* 경력 요약을 읽기 쉬운 너비로 모읍니다. */
-.career-card {
-  max-width: 620px;
-  padding: 24px 28px;
-  border: 1px solid #dce6ee;
-  border-radius: 12px;
-  background: #eaf1f7;
-}
+.home-section { padding: 48px 0 0; border: 0; }
+.home-section:first-child { padding-top: 0; }
+.home-section-heading { margin-bottom: 16px; align-items: center; }
+.home-section-heading h3 { color: var(--ink); font-size: 28px; letter-spacing: -.045em; }
+.career-card { padding: 25px 28px; }
 .career-card-heading { display: block; }
 .career-title-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; }
 .career-card .career-company-group { align-items: center; gap: 8px 16px; }
 .career-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .career-card .career-role { margin-top: 12px; }
 .career-card-heading h4 { color: #1b3045; font-size: 24px; }
-.career-period-badge { margin-top: 8px; border: 0; background: #fff; color: #365c7c; font-size: 13px; }
+.career-period-badge { margin-top: 8px; border: 0; background: #edf3ff; color: #3056ad; font-size: 13px; }
 .career-card .career-period-badge { margin-top: 0; }
-.career-link { background: #dbe8f2; color: #315b7d; font-size: 12px; }
+.career-link { background: #eaf1ff; color: #315b7d; font-size: 12px; }
 .career-role { grid-column: 1; margin-top: 8px; color: #49647a; font-size: 14px; }
 .career-overview { grid-column: 1; margin-top: 10px; color: #465e71; font-size: 14px; }
-.career-highlights-box { grid-column: 2; grid-row: 1 / span 3; align-self: center; margin: 0; padding: 0 0 0 28px; border: 0; border-left: 1px solid #cadbe9; border-radius: 0; background: transparent; }
+.career-card-highlights {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #f3f6fd;
+}
+.career-card-highlights h5 { margin: 0 0 12px; color: var(--ink); font-size: 14px; }
+.career-card-highlights ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 32px;
+  margin: 0;
+  padding-left: 18px;
+  color: #40536e;
+  font-size: 14px;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+.career-card-highlights li::marker { color: var(--blue); }
 .career-highlights-header { align-items: center; }
 .career-highlights-label { color: #263f55; font-size: 15px; }
-.career-toggle-btn { background: #fff; border-color: #cadbe9; color: #315b7d; font-size: 13px; }
+.career-toggle-btn { background: var(--blue); border-color: var(--blue); color: white; font-size: 13px; }
 .career-card-detail { margin: 0; }
 .career-tools { margin: 0 0 24px; padding: 18px 20px; border: 1px solid #dce6ee; border-radius: 10px; }
 .career-tools h5 { margin: 0 0 12px; color: #263f55; font-size: 15px; }
@@ -115,77 +90,123 @@
 .career-tool-row { display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: start; gap: 8px; font-size: 13px; }
 .career-tool-row dt { padding-top: 5px; color: #40586b; font-weight: 600; }
 .career-tool-row dd { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; }
-.career-tool-row dd span { padding: 4px 8px; border: 1px solid #cadbe9; border-radius: 5px; background: #fff; color: #365c7c; line-height: 1.3; }
-.career-modal-highlights { margin: 0 0 24px; padding: 18px 20px; border-radius: 10px; background: #edf3f8; }
+.career-tool-row dd span { padding: 4px 8px; border: 1px solid #cadbe9; border-radius: 5px; background: #fff; color: #3258b8; line-height: 1.3; }
+.career-modal-highlights { margin: 0 0 24px; padding: 18px 20px; border-radius: 10px; background: #edf3ff; }
 .career-modal-highlights h5 { margin: 0; color: #263f55; font-size: 15px; }
 .career-highlights { margin-top: 12px; padding: 0; border: 0; gap: 8px; }
 .career-highlights li { color: #344f64; font-size: 14px; line-height: 1.65; }
 .career-highlights li::before { background: #507b9d; }
 
 /* 프로젝트의 실제 화면을 표지로 사용합니다. */
-.project-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(400px, 88%); gap: 18px; padding: 4px 2px 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; cursor: grab; }
+.project-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 36px) / 3);
+  gap: 18px;
+  padding: 4px 3px 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 3px;
+  scrollbar-width: thin;
+  scrollbar-color: #c7d4ec transparent;
+}
 .project-list:active { cursor: grabbing; }
-.project-card { display: flex; justify-content: flex-start; gap: 0; min-height: 0; padding: 0; overflow: hidden; border: 1px solid #dfe6ed; border-radius: 12px; background: #fff; }
+.project-scroll-controls { display: flex; gap: 8px; }
+.project-scroll-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: white;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+}
+.project-scroll-btn:hover { background: #eaf1ff; color: var(--blue); }
+.project-card { display: flex; justify-content: flex-start; gap: 0; min-height: 0; padding: 0; overflow: hidden; border: 1px solid #dfe6ed; border-radius: 12px; background: #fff; scroll-snap-align: start; }
 .project-card:hover { border-color: #a9bfd0; background: #fff; box-shadow: 0 10px 24px rgba(36, 61, 82, .1); }
-.project-cover { width: 100%; height: 180px; flex: 0 0 180px; overflow: hidden; border-bottom: 1px solid #e5eaf0; background: #e9eef3; }
+.project-cover { width: 100%; height: 205px; flex: 0 0 205px; overflow: hidden; border-bottom: 1px solid #e5eaf0; background: #e9eef3; }
 .project-cover img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .project-cover-placeholder { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #e9f1f8, #f4f8fb); }
 .project-cover-flow { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px; color: #527895; font-size: 13px; font-weight: 700; }
-.project-cover-flow span:nth-child(odd) { padding: 10px 12px; border: 1px solid #cddde9; border-radius: 8px; background: #fff; color: #365c7c; white-space: nowrap; }
+.project-cover-flow span:nth-child(odd) { padding: 10px 12px; border: 1px solid #cddde9; border-radius: 8px; background: #fff; color: #3258b8; white-space: nowrap; }
 .project-card-body { padding: 20px 20px 0; }
-.project-card-top { align-items: flex-start; }
-.project-type { padding: 4px 8px; border-radius: 5px; background: #edf3f8; color: #365c7c; font-size: 12px; }
+.project-type { padding: 4px 8px; border-radius: 5px; background: #edf3ff; color: #3258b8; font-size: 12px; }
 .project-open-hint { color: #456d8c; font-size: 12px; }
 .project-card h4 { margin-top: 14px; color: #1f3041; font-size: 17px; line-height: 1.45; word-break: keep-all; }
 .project-card p { margin-top: 10px; color: #526473; font-size: 14px; line-height: 1.7; word-break: keep-all; }
-.project-stack-tags { width: auto; margin: auto 20px 20px; padding: 16px 0 0; border-color: #e8edf2; }
+.project-card-footer { width: 100%; margin-top: auto; padding: 16px 20px 18px; }
+.project-stack-tags { padding: 12px 0 0; border-color: #e8edf2; }
+.project-card-footer .project-open-hint { display: inline-block; margin-top: 13px; color: var(--blue); }
 .project-stack-tags li { border: 0; border-radius: 4px; background: #f0f3f6; color: #4b6275; font-size: 12px; }
 
 /* 기술은 그룹별 카드, 이력은 날짜가 보이는 목록으로 구분합니다. */
 .skill-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0; border: 0; background: transparent; }
 .skill-row { display: block; min-width: 0; padding: 20px; border: 1px solid #e1e7ed; border-radius: 10px; background: #fff; }
 .skill-row:last-child { border-bottom: 1px solid #e1e7ed; }
-.skill-row-label { margin-bottom: 14px; color: #2b4861; font-size: 14px; }
-.skill-badge, .skill-badge.is-primary { padding: 4px 0; border: 0; background: transparent; color: #40586b; font-size: 14px; }
-.skill-badge.is-primary { color: #26587d; }
-.skill-badges { column-gap: 14px; row-gap: 2px; }
-.background-list { padding: 4px 26px; border: 1px solid #e1e7ed; border-radius: 10px; background: #fff; }
-.background-list::before, .background-item::before { display: none; }
-.background-item { padding: 18px 0; border: 0; border-bottom: 1px solid #ebeff3; border-radius: 0; background: transparent; }
+.skill-row-label { margin-bottom: 14px; color: var(--ink); font-size: 15px; }
+.skill-badge, .skill-badge.is-primary { padding: 5px 9px; border: 0; border-radius: 6px; background: #f2f5fa; color: #40536e; font-size: 13px; }
+.skill-badge.is-primary { background: #e8efff; color: #2449b6; }
+.skill-badges { gap: 6px; }
+.background-list { gap: 0; padding: 4px 26px; border: 1px solid #e1e7ed; border-radius: 14px; background: #fff; }
+.background-list::before { display: none; }
+.background-item::before { left: 2px; width: 8px; height: 8px; border-color: #7b98e8; }
+.background-item { grid-template-columns: 52px minmax(0, 1fr) auto; padding: 18px 0 18px 24px; border: 0; border-bottom: 1px solid #ebeff3; border-radius: 0; background: transparent; }
 .background-item:last-child { border-bottom: 0; }
-.item-label, .item-label[data-kind='경력'], .item-label[data-kind='교육'] { border-radius: 5px; background: #edf3f8; color: #42647e; font-size: 12px; }
+.item-label, .item-label[data-kind='경력'], .item-label[data-kind='교육'] { border-radius: 5px; background: #edf3ff; color: #42647e; font-size: 12px; }
 .background-item h4 { color: #263b4e; font-size: 15px; }
 .background-item p { color: #607484; font-size: 14px; }
 .item-period { color: #617587; font-size: 13px; }
-.footer { max-width: 1172px; border-color: #dfe6ed; }
+.footer { padding-bottom: 80px; border-color: #dfe6ed; }
 
-@media (max-width: 900px) {
-  .profile-intro { grid-template-columns: 1fr; gap: 22px; }
-  .profile-summary { padding: 18px 0 0; border-left: 0; border-top: 1px solid #e4ebf1; }
-  .profile-summary p { max-width: none; }
-  .skill-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.career-link:hover { background: #dce8ff; color: var(--blue); }
+.career-toggle-btn:hover { background: #2047be; color: white; }
+.project-cover[data-project="shopmine-pc-mobile"] { background: #dceaff; padding-top: 16px; }
+.project-cover[data-project="shopmine-pc-mobile"] img {
+  width: min(42%, 125px); height: auto; margin: auto; border-radius: 14px; box-shadow: 0 4px 22px #163b7926;
 }
-
+@media (max-width: 1100px) {
+  .workspace { gap: 32px; }
+  .profile-intro { gap: 24px; padding: 28px; }
+}
+@media (max-width: 900px) {
+  .header-inner, .workspace, .footer { padding-inline: 20px; }
+  .workspace { grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
+  .project-list { grid-auto-columns: calc((100% - 18px) / 2); }
+  .skill-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile-intro { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 24px; }
+  .profile-heading { flex-direction: row; gap: 20px; }
+  .profile-tags { justify-content: flex-start; }
+  .profile-summary { margin-top: 16px; padding: 16px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+}
 @media (max-width: 600px) {
-  .header-inner { height: 60px; padding: 0 20px; flex-direction: row; align-items: center; }
-  .workspace { padding: 20px 16px 48px; }
-  .profile-intro { padding: 22px; }
-  .profile-heading { align-items: center; gap: 16px; }
-  .profile-avatar { width: 110px; height: 110px; flex-basis: 110px; }
+  .header-inner { height: auto; padding-block: 14px; flex-wrap: wrap; gap: 14px; }
+  nav { width: 100%; justify-content: space-between; gap: 8px; }
+  .profile-intro, .career-card { padding: 18px; }
+  .profile-heading { gap: 12px; }
+  .profile-avatar { width: 26vw; height: 26vw; border: 0; }
   .sidebar h1 { font-size: 23px; }
-  .profile-role { font-size: 13px; }
-  .profile-contact { font-size: 12px; }
-  .profile-summary p { font-size: 16px; }
-  .home-section { padding-top: 42px; }
+  .profile-contact, .profile-role { font-size: 12px; }
+  .profile-role { margin-bottom: 6px; word-break: keep-all; }
+  .profile-summary p { font-size: 14px; }
   .home-section-heading h3 { font-size: 22px; }
-  .career-card { padding: 20px; }
-  .career-card-heading { display: block; }
-  .career-card-detail { margin: 0; }
-  .career-tools { padding: 14px; }
-  .career-tool-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .career-highlights-box { margin-top: 20px; padding: 18px 0 0; border-left: 0; border-top: 1px solid #cadbe9; }
-  .skill-board { grid-template-columns: 1fr; }
-  .background-list { padding: 0 18px; }
+  .home-section { padding-top: 36px; }
+  .career-tool-row, .career-card-highlights ul, .skill-board { grid-template-columns: minmax(0, 1fr); }
+  .project-list { grid-auto-columns: 94%; }
+  .career-card-highlights { padding: 14px; }
+  .background-list { padding: 0 16px; }
   .background-item { grid-template-columns: auto minmax(0, 1fr); }
   .item-period { grid-column: 2; }
+}
+@media (max-width: 360px) {
+  .workspace { padding-inline: 12px; }
+  .profile-intro { padding: 14px; }
+  .profile-avatar { width: 68px; height: 68px; }
+  .profile-heading { gap: 9px; }
+  .profile-tags li { padding-inline: 5px; font-size: 11px; }
+  .career-role { word-break: keep-all; }
 }
